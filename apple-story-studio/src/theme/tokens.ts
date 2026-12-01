@@ -1,0 +1,51 @@
+export const APPLE_THEME = {
+  colors: {
+    canvas: '#FBFBFD',
+    canvasMuted: '#F5F5F7',
+    surface: '#FFFFFF',
+    surfaceGlass: 'rgba(255, 255, 255, 0.82)',
+    ink: '#1D1D1F',
+    inkSecondary: '#6E6E73',
+    hairline: 'rgba(0, 0, 0, 0.08)',
+    shadowColor: 'rgba(0, 0, 0, 0.08)',
+    groundLine: 'rgba(29, 29, 31, 0.14)',
+    groundFill: '#EFEFF2',
+    skyDayTop: '#F7F9FC',
+    skyDayBottom: '#FBFBFD',
+    skySunsetTop: '#FFF3E6',
+    skySunsetBottom: '#FBFBFD',
+    skyNightTop: '#1C1C1E',
+    skyNightBottom: '#2C2C2E',
+    accents: {
+      blue: '#007AFF',
+      orange: '#FF9500',
+      sky: '#5AC8FA',
+      red: '#FF3B30',
+      green: '#34C759',
+      yellow: '#FFD60A',
+      cheekPink: '#FF8A80',
+    },
+  },
+  radii: {
+    sm: 12,
+    md: 18,
+    lg: 24,
+    xl: 32,
+    pill: 9999,
+  },
+  shadows: {
+    card: '0 14px 36px rgba(0, 0, 0, 0.07), 0 2px 8px rgba(0, 0, 0, 0.04)',
+    floating: '0 20px 48px rgba(0, 0, 0, 0.10)',
+    pill: '0 8px 24px rgba(0, 0, 0, 0.08)',
+  },
+  typography: {
+    fontFamily:
+      '-apple-system, BlinkMacSystemFont, "SF Pro Display", "Plus Jakarta Sans", "Inter", "Segoe UI", sans-serif',
+    headingWeight: 700,
+    bodyWeight: 500,
+  },
+  safeZones: {
+    story16x9: { top: 56, bottom: 72, horizontal: 80 },
+    short9x16: { top: 180, bottom: 260, horizontal: 56 },
+  },
+} as const;
