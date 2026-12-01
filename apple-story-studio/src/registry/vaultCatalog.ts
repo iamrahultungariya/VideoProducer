@@ -15,8 +15,7 @@ import {
 import type { EmotionState } from '../schema/story.schema';
 
 export type VaultCategory = 'all' | 'characters' | 'world' | 'nature' | 'vehicles' | 'fx';
-export type SvgStyleVariant = 'cutout' | 'linework' | 'night' | 'pastel';
-export type VaultFontId = 'jakarta' | 'fredoka' | 'patrick';
+export type SvgStyleVariant = 'cutout' | 'night';
 
 export interface VaultAssetItem {
   id: string;
@@ -31,29 +30,40 @@ export interface VaultAssetItem {
   simple?: SimpleSvgAsset;
 }
 
-export const VAULT_PASTEL_SWATCHES = [
-  { id: 'cream', label: 'Warm Cream', fill: '#FFF8E7' },
-  { id: 'sky', label: 'Studio Sky', fill: '#EAF4FF' },
-  { id: 'mint', label: 'Mint Paper', fill: '#EBFBF0' },
-  { id: 'blush', label: 'Coral Blush', fill: '#FFF0EE' },
-  { id: 'lavender', label: 'Soft Lilac', fill: '#F3EEFF' },
-] as const;
+export const WEBSITE_FONTS = {
+  display: '"Fredoka", "Plus Jakarta Sans", sans-serif',
+  body: '"Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, sans-serif',
+  hand: '"Patrick Hand", cursive, sans-serif',
+} as const;
 
-export const VAULT_FONTS: Record<VaultFontId, { name: string; family: string; vibe: string }> = {
-  jakarta: {
-    name: 'Plus Jakarta Sans',
-    family: '"Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, sans-serif',
-    vibe: 'Editorial Apple Clean',
+export const CATEGORY_META: Record<
+  Exclude<VaultCategory, 'all'>,
+  { title: string; note: string; aspect: 'portrait' | 'wide' | 'square' }
+> = {
+  characters: {
+    title: 'Characters',
+    note: '8 expressions · 3 crop cuts · flip ready',
+    aspect: 'portrait',
   },
-  fredoka: {
-    name: 'Fredoka',
-    family: '"Fredoka", "Plus Jakarta Sans", sans-serif',
-    vibe: 'Rounded Character Display',
+  world: {
+    title: 'Architecture & World Props',
+    note: 'Buildings, cozy homes, street & indoor scenes',
+    aspect: 'wide',
   },
-  patrick: {
-    name: 'Patrick Hand',
-    family: '"Patrick Hand", cursive, sans-serif',
-    vibe: 'Hand-Drawn Monoline Ink',
+  nature: {
+    title: 'Nature & Companion',
+    note: 'Clouds, sun, trees, potted plant & pet dog',
+    aspect: 'square',
+  },
+  vehicles: {
+    title: 'Vehicles & Rides',
+    note: 'City car, bicycle & scooter with axle wheels',
+    aspect: 'wide',
+  },
+  fx: {
+    title: 'FX & Speech Bubbles',
+    note: 'Editable speech & thought bubbles, sparkles, notes',
+    aspect: 'square',
   },
 };
 
@@ -146,36 +156,28 @@ function escapeXml(value: string): string {
 
 export interface StandaloneSvgOptions {
   styleVariant: SvgStyleVariant;
-  pastelFill: string;
   emotion: EmotionState;
   framing: CharacterFraming;
   facing: 'left' | 'right';
-  fontId: VaultFontId;
   bubbleText: string;
 }
 
-export function resolveVariantColors(styleVariant: SvgStyleVariant, pastelFill: string) {
+export function resolveVariantColors(styleVariant: SvgStyleVariant) {
   if (styleVariant === 'night') {
-    return { ink: '#F2F2F7', backingFill: '#232326', showBacking: true };
+    return { ink: '#F2F2F7', backingFill: '#232326' };
   }
-  if (styleVariant === 'linework') {
-    return { ink: '#1D1D1F', backingFill: 'none', showBacking: false };
-  }
-  if (styleVariant === 'pastel') {
-    return { ink: '#1D1D1F', backingFill: pastelFill, showBacking: true };
-  }
-  return { ink: '#1D1D1F', backingFill: '#FFFFFF', showBacking: true };
+  return { ink: '#1D1D1F', backingFill: '#FFFFFF' };
 }
 
 /**
- * Serializes any of the 36 catalog SVGs with its active reusable style,
- * expression, framing, facing, and bubble text into standalone valid SVG markup.
+ * Serializes any of the 36 catalog SVGs with its active reusable cutout/night
+ * style, expression, framing, facing, and bubble text into standalone valid SVG markup.
  */
 export function buildStandaloneVaultSvg(
   item: VaultAssetItem,
   opts: StandaloneSvgOptions,
 ): string {
-  const { ink, backingFill, showBacking } = resolveVariantColors(opts.styleVariant, opts.pastelFill);
+  const { ink, backingFill } = resolveVariantColors(opts.styleVariant);
   const vb =
     item.kind === 'character' && item.character
       ? computeCharacterViewBox(item.character, opts.framing)
@@ -187,14 +189,12 @@ export function buildStandaloneVaultSvg(
 
   if (item.kind === 'character' && item.character) {
     const ch = item.character;
-    if (showBacking) {
-      if (ch.armLeftBackingPath) {
-        innerParts.push(`  <path id="part-arm-left-backing" d="${ch.armLeftBackingPath}" fill="${backingFill}" />`);
-      }
-      innerParts.push(`  <path id="part-backing" d="${ch.backingPath}" fill="${backingFill}" />`);
-      if (ch.armRightBackingPath) {
-        innerParts.push(`  <path id="part-arm-right-backing" d="${ch.armRightBackingPath}" fill="${backingFill}" />`);
-      }
+    if (ch.armLeftBackingPath) {
+      innerParts.push(`  <path id="part-arm-left-backing" d="${ch.armLeftBackingPath}" fill="${backingFill}" />`);
+    }
+    innerParts.push(`  <path id="part-backing" d="${ch.backingPath}" fill="${backingFill}" />`);
+    if (ch.armRightBackingPath) {
+      innerParts.push(`  <path id="part-arm-right-backing" d="${ch.armRightBackingPath}" fill="${backingFill}" />`);
     }
     if (ch.armLeftPath) {
       innerParts.push(`  <path id="part-arm-left" d="${ch.armLeftPath}" fill="${ink}" fill-rule="evenodd" />`);
@@ -210,33 +210,32 @@ export function buildStandaloneVaultSvg(
       mouthOpenAmount: 0,
       frame: 14,
       ink,
-      backingFill: showBacking ? backingFill : '#FFFFFF',
+      backingFill,
     });
     innerParts.push(serializeExpressionSvgGroup(expr, ch, ink));
   } else if (item.kind === 'vehicle' && item.vehicle) {
     const v = item.vehicle;
-    if (showBacking) innerParts.push(`  <path id="part-backing" d="${v.backingPath}" fill="${backingFill}" />`);
+    innerParts.push(`  <path id="part-backing" d="${v.backingPath}" fill="${backingFill}" />`);
     innerParts.push(`  <path id="part-chassis" d="${v.chassisPath}" fill="${ink}" fill-rule="evenodd" />`);
     innerParts.push(`  <path id="wheel-rear" d="${v.wheelRearPath}" fill="${ink}" fill-rule="evenodd" />`);
     innerParts.push(`  <path id="wheel-front" d="${v.wheelFrontPath}" fill="${ink}" fill-rule="evenodd" />`);
   } else if (item.kind === 'sun' && item.sun) {
     const s = item.sun;
-    if (showBacking) innerParts.push(`  <path id="part-backing" d="${s.backingPath}" fill="${backingFill}" />`);
+    innerParts.push(`  <path id="part-backing" d="${s.backingPath}" fill="${backingFill}" />`);
     innerParts.push(`  <path id="sun-core" d="${s.corePath}" fill="${ink}" fill-rule="evenodd" />`);
     innerParts.push(`  <path id="sun-rays" d="${s.raysPath}" fill="${ink}" fill-rule="evenodd" />`);
   } else if (item.kind === 'dog' && item.dog) {
     const d = item.dog;
-    if (showBacking) innerParts.push(`  <path id="part-backing" d="${d.backingPath}" fill="${backingFill}" />`);
+    innerParts.push(`  <path id="part-backing" d="${d.backingPath}" fill="${backingFill}" />`);
     innerParts.push(`  <path id="part-body" d="${d.bodyPath}" fill="${ink}" fill-rule="evenodd" />`);
     innerParts.push(`  <path id="part-tail" d="${d.tailPath}" fill="${ink}" fill-rule="evenodd" />`);
   } else if (item.simple) {
     const s = item.simple;
-    if (showBacking) innerParts.push(`  <path id="part-backing" d="${s.backingPath}" fill="${backingFill}" />`);
+    innerParts.push(`  <path id="part-backing" d="${s.backingPath}" fill="${backingFill}" />`);
     innerParts.push(`  <path id="part-linework" d="${s.path}" fill="${ink}" fill-rule="evenodd" />`);
     if ((item.id === 'fx_bubble_speech' || item.id === 'fx_bubble_thought') && opts.bubbleText.trim()) {
-      const font = VAULT_FONTS[opts.fontId].family;
       innerParts.push(
-        `  <text x="${cx}" y="${vy + vh * 0.43}" text-anchor="middle" dominant-baseline="middle" fill="${ink}" font-family="${escapeXml(font)}" font-size="28" font-weight="600">${escapeXml(opts.bubbleText)}</text>`,
+        `  <text x="${cx}" y="${vy + vh * 0.43}" text-anchor="middle" dominant-baseline="middle" fill="${ink}" font-family="${escapeXml(WEBSITE_FONTS.hand)}" font-size="28" font-weight="600">${escapeXml(opts.bubbleText)}</text>`,
       );
     }
   }
