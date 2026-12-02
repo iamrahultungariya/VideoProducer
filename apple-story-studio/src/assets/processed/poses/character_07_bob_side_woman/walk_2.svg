@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="310" height="1134" viewBox="0.0 0.0 310 1134">
+  <title>Character 7 - Bob Hair Woman - Walk 2</title>
+  <g id="walk-frame-2" transform="translate(0 -8) rotate(4.0 155.0 620.0)">
+    <ellipse cx="170.9" cy="535.4" rx="12" ry="10" fill="#EFEFF4" stroke="#1D1D1F" stroke-width="3.8" />
+    <path d="M 136.1 278.7 L 127.0 430.9 L 155.0 433.1 L 169.9 281.3 Z" fill="#EFEFF4" stroke="#1D1D1F" stroke-width="4.2" stroke-linejoin="round" />
+    <path d="M 128.5 435.6 L 157.4 524.8 L 176.6 519.2 L 153.5 428.4 Z" fill="#EFEFF4" stroke="#1D1D1F" stroke-width="4.2" stroke-linejoin="round" />
+    <circle cx="141.0" cy="432.0" r="12" fill="#EFEFF4" />
+    <path d="M 130.6 1015.4 L 119.4 1036.6 L 170.6 1063.8 Q 178.0 1054.2 157.1 1029.5 Z" fill="#EFEFF4" stroke="#1D1D1F" stroke-width="4.2" stroke-linejoin="round" />
+    <path d="M 130.6 625.6 L 173.5 790.5 L 212.5 781.5 L 179.4 614.4 Z" fill="#EFEFF4" stroke="#1D1D1F" stroke-width="4.4" stroke-linejoin="round" />
+    <path d="M 174.4 782.1 L 129.3 1019.1 L 156.7 1024.9 L 211.6 789.9 Z" fill="#EFEFF4" stroke="#1D1D1F" stroke-width="4.4" stroke-linejoin="round" />
+    <circle cx="193.0" cy="786.0" r="18" fill="#EFEFF4" />
+    <path d="M 135.0 1070.0 L 135.0 1094.0 L 193.0 1094.0 Q 195.0 1082.0 165.0 1070.0 Z" fill="#FFFFFF" stroke="#1D1D1F" stroke-width="4.2" stroke-linejoin="round" />
+    <path d="M 130.0 619.7 L 133.0 809.8 L 173.0 810.2 L 180.0 620.3 Z" fill="#FFFFFF" stroke="#1D1D1F" stroke-width="4.4" stroke-linejoin="round" />
+    <path d="M 134.0 809.7 L 135.0 1069.8 L 163.0 1070.2 L 172.0 810.3 Z" fill="#FFFFFF" stroke="#1D1D1F" stroke-width="4.4" stroke-linejoin="round" />
+    <circle cx="153.0" cy="810.0" r="18" fill="#FFFFFF" />
+    
+    <rect x="139.0" y="228.0" width="32" height="30" rx="6" fill="#FFFFFF" stroke="#1D1D1F" stroke-width="4" />
+    <path d="M 121.0 256.0
+             Q 155.0 246.0 189.0 258.0
+             L 193.0 628.0
+             Q 155.0 636.0 117.0 628.0 Z"
+          fill="#FFFFFF" stroke="#1D1D1F" stroke-width="4.5" stroke-linejoin="round" />
+    <path d="M 117.0 154.0 C 115.0 96.0, 207.0 96.0, 211.0 150.0 L 220.0 174.0 L 209.0 180.0 C 209.0 212.0, 183.0 226.0, 155.0 222.0 C 127.0 218.0, 119.0 188.0, 117.0 154.0 Z" fill="#FFFFFF" stroke="#1D1D1F" stroke-width="4.5" stroke-linejoin="round" />
+    <ellipse cx="137.0" cy="172.0" rx="8" ry="13" fill="#FFFFFF" stroke="#1D1D1F" stroke-width="3.6" />
+    <circle cx="189.0" cy="158.0" r="4.2" fill="#1D1D1F" /><path d="M 179.0 146.0 Q 189.0 142.0 199.0 148.0" fill="none" stroke="#1D1D1F" stroke-width="3" stroke-linecap="round" />
+    <path d="M 115.0 156.0 C 109.0 92.0, 207.0 92.0, 209.0 142.0 Q 179.0 128.0 149.0 144.0 Q 127.0 154.0 115.0 156.0 Z" fill="#EFEFF4" stroke="#1D1D1F" stroke-width="4" stroke-linejoin="round" />
+    <ellipse cx="209.1" cy="522.6" rx="12" ry="10" fill="#FFFFFF" stroke="#1D1D1F" stroke-width="3.8" />
+    <path d="M 134.1 281.4 L 149.0 429.1 L 177.0 426.9 L 167.9 278.6 Z" fill="#FFFFFF" stroke="#1D1D1F" stroke-width="4.2" stroke-linejoin="round" />
+    <path d="M 151.3 433.7 L 194.0 514.4 L 212.0 505.6 L 174.7 422.3 Z" fill="#FFFFFF" stroke="#1D1D1F" stroke-width="4.2" stroke-linejoin="round" />
+    <circle cx="163.0" cy="428.0" r="12" fill="#FFFFFF" />
+  </g>
+</svg>

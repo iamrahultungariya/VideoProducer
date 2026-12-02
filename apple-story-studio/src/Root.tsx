@@ -7,6 +7,7 @@ import {
   WFH_CREATOR_SHORT,
 } from './stories/templates';
 import { WALK_RUN_TALK_10S } from './stories/walkRunTalk10s';
+import { BAS_5_MIN_STORY } from './stories/bas5MinStory';
 import {
   StoryComposition,
   getStoryDurationInFrames,
@@ -98,6 +99,23 @@ export const RemotionRoot: React.FC = () => {
         height={1080}
         defaultProps={{
           project: STREET_COMMUTE_STORY,
+          isShort: false,
+        }}
+        calculateMetadata={({ props }) => ({
+          durationInFrames: getStoryDurationInFrames(props.project),
+          fps: props.project.fps,
+        })}
+      />
+      <Composition<typeof StoryCompositionPropsSchema, CompositionProps>
+        id="Bas5MinStory"
+        component={StoryComposition}
+        schema={StoryCompositionPropsSchema}
+        durationInFrames={getStoryDurationInFrames(BAS_5_MIN_STORY)}
+        fps={BAS_5_MIN_STORY.fps}
+        width={1920}
+        height={1080}
+        defaultProps={{
+          project: BAS_5_MIN_STORY,
           isShort: false,
         }}
         calculateMetadata={({ props }) => ({

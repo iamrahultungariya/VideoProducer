@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="480" height="260" viewBox="0 0 480 260" role="img" aria-labelledby="asset-title asset-desc">
+  <title id="asset-title">Indoor - Cozy Bed</title>
+  <desc id="asset-desc">Minimalist hand-drawn side-view bed with headboard, pillows, and folded blanket.</desc>
+  <style>
+    .ink { fill: #FFFFFF; stroke: #111111; stroke-width: 3.2; stroke-linecap: round; stroke-linejoin: round; }
+    .ink-rear { fill: #F2F2F5; stroke: #111111; stroke-width: 3.0; stroke-linecap: round; stroke-linejoin: round; }
+    .ink-line { fill: none; stroke: #111111; stroke-width: 3.0; stroke-linecap: round; stroke-linejoin: round; }
+    .ink-thin { fill: none; stroke: #111111; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
+    .ink-solid { fill: #111111; stroke: #111111; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
+    
+
+  </style>
+  <g id="part-bed">
+    <!-- Headboard & Footboard -->
+    <rect x="34" y="54" width="22" height="184" rx="6" class="ink" />
+    <rect x="424" y="128" width="20" height="110" rx="5" class="ink" />
+    <!-- Pillows -->
+    <ellipse cx="98" cy="116" rx="40" ry="20" transform="rotate(-12 98 116)" class="ink" />
+    <ellipse cx="122" cy="124" rx="34" ry="16" transform="rotate(-6 122 124)" class="ink-rear" />
+    <!-- Mattress -->
+    <rect x="56" y="136" width="368" height="44" rx="8" class="ink" />
+    <!-- Blanket drape -->
+    <path class="ink-rear" d="M166 132 L424 132 L424 188 L176 188 C164 170 158 152 166 132 Z" />
+    <path class="ink-thin" d="M220 132 L220 186" />
+    <!-- Bed frame -->
+    <rect x="52" y="178" width="376" height="24" class="ink" />
+    <line x1="20" y1="238" x2="460" y2="238" class="ink-line" />
+  </g>
+</svg>

@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="220" height="420" viewBox="0 0 220 420" role="img" aria-labelledby="asset-title asset-desc">
+  <title id="asset-title">Indoor - Standing Floor Lamp</title>
+  <desc id="asset-desc">Minimalist hand-drawn arched standing floor lamp.</desc>
+  <style>
+    .ink { fill: #FFFFFF; stroke: #111111; stroke-width: 3.2; stroke-linecap: round; stroke-linejoin: round; }
+    .ink-rear { fill: #F2F2F5; stroke: #111111; stroke-width: 3.0; stroke-linecap: round; stroke-linejoin: round; }
+    .ink-line { fill: none; stroke: #111111; stroke-width: 3.0; stroke-linecap: round; stroke-linejoin: round; }
+    .ink-thin { fill: none; stroke: #111111; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
+    .ink-solid { fill: #111111; stroke: #111111; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
+    @media (prefers-reduced-motion: reduce) { * { animation: none !important; } }
+
+  </style>
+  <g id="part-floor-lamp">
+    <path class="ink-line" d="M84 388 L84 114 C84 54 156 54 156 106" />
+    <ellipse cx="84" cy="390" rx="42" ry="9" class="ink" />
+    <path class="ink" d="M126 104 L186 104 L198 156 L114 156 Z" />
+    <path class="ink-thin" d="M156 156 L156 172 M136 168 L130 180 M176 168 L182 180" />
+  </g>
+</svg>

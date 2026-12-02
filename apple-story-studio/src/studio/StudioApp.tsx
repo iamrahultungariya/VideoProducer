@@ -1,7 +1,8 @@
 import React from 'react';
 import { AnimatePresence, MotionConfig, motion } from 'framer-motion';
-import { ArrowRight, Home, Layers, Sparkles } from 'lucide-react';
+import { ArrowRight, Home, Layers, Sparkles, Volume2 } from 'lucide-react';
 import { useSvgVaultStore } from './useSvgVaultStore';
+import { AudioStudioPage } from './components/AudioStudioPage';
 import { HeroLandingPage } from './components/HeroLandingPage';
 import { SvgLibraryPage } from './components/SvgLibraryPage';
 
@@ -72,6 +73,26 @@ export const StudioApp: React.FC = () => {
                 <Layers className="relative z-10 h-3.5 w-3.5" />
                 <span className="relative z-10">SVG Library</span>
               </button>
+
+              <button
+                type="button"
+                onClick={() => setActivePage('audio')}
+                className={`relative inline-flex cursor-pointer items-center gap-1.5 rounded-full px-4 py-1.5 text-xs font-semibold transition ${
+                  activePage === 'audio'
+                    ? 'text-[#1D1D1F]'
+                    : 'text-[#6E6E73] hover:text-[#1D1D1F]'
+                }`}
+              >
+                {activePage === 'audio' && (
+                  <motion.span
+                    layoutId="nav-active-pill"
+                    transition={{ type: 'spring', stiffness: 420, damping: 32 }}
+                    className="absolute inset-0 rounded-full bg-white shadow-xs"
+                  />
+                )}
+                <Volume2 className="relative z-10 h-3.5 w-3.5" />
+                <span className="relative z-10">Voices &amp; SFX</span>
+              </button>
             </nav>
 
             {/* Right Contextual CTA */}
@@ -103,8 +124,10 @@ export const StudioApp: React.FC = () => {
           <AnimatePresence mode="wait">
             {activePage === 'home' ? (
               <HeroLandingPage key="page-home" />
-            ) : (
+            ) : activePage === 'library' ? (
               <SvgLibraryPage key="page-library" />
+            ) : (
+              <AudioStudioPage key="page-audio" />
             )}
           </AnimatePresence>
         </main>

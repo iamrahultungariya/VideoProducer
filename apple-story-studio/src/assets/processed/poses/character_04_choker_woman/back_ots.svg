@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="375" height="1157" viewBox="0.0 0.0 375 1157">
+  <title>Character 4 - Choker Woman - Back OTS</title>
+  <g id="pose-back-ots">
+
+    <!-- Left & Right Legs (Back View) -->
+    <path d="M 115.5 622.0 L 111.5 1093.0 L 169.5 1093.0 L 181.5 672.0 L 193.5 672.0 L 205.5 1093.0 L 263.5 1093.0 L 259.5 622.0 Z"
+          fill="#FFFFFF" stroke="#1D1D1F" stroke-width="4.5" stroke-linejoin="round" />
+    <path d="M 187.5 672.0 L 187.5 650.0" stroke="#1D1D1F" stroke-width="3.2" stroke-linecap="round" />
+    <!-- Shoes (Back View) -->
+    <path d="M 113.5 1093.0 L 107.5 1113.0 Q 139.5 1125.0 173.5 1113.0 L 167.5 1093.0 Z"
+          fill="#EFEFF4" stroke="#1D1D1F" stroke-width="4.2" stroke-linejoin="round" />
+    <path d="M 207.5 1093.0 L 201.5 1113.0 Q 235.5 1125.0 267.5 1113.0 L 261.5 1093.0 Z"
+          fill="#EFEFF4" stroke="#1D1D1F" stroke-width="4.2" stroke-linejoin="round" />
+
+    <!-- Left & Right Arms + Hands (Back View) -->
+    <path d="M 111.5 292.0 C 83.5 327.0, 79.5 447.0, 87.5 650.0
+             L 113.5 650.0 C 115.5 432.0, 115.5 362.0, 117.5 312.0 Z"
+          fill="#FFFFFF" stroke="#1D1D1F" stroke-width="4.5" stroke-linejoin="round" />
+    <ellipse cx="100.5" cy="666.0" rx="14" ry="18" fill="#FFFFFF" stroke="#1D1D1F" stroke-width="4" />
+    <path d="M 263.5 292.0 C 291.5 327.0, 295.5 447.0, 287.5 650.0
+             L 261.5 650.0 C 259.5 432.0, 259.5 362.0, 257.5 312.0 Z"
+          fill="#FFFFFF" stroke="#1D1D1F" stroke-width="4.5" stroke-linejoin="round" />
+    <ellipse cx="274.5" cy="666.0" rx="14" ry="18" fill="#FFFFFF" stroke="#1D1D1F" stroke-width="4" />
+
+    <!-- Torso (Back View) -->
+    <rect x="167.5" y="236.0" width="40" height="30" rx="6" fill="#FFFFFF" stroke="#1D1D1F" stroke-width="4" />
+    <path d="M 161.5 262.0
+             C 129.5 266.0, 101.5 290.0, 103.5 318.0
+             L 113.5 634.0
+             Q 187.5 644.0 261.5 634.0
+             L 271.5 318.0
+             C 273.5 290.0, 245.5 266.0, 213.5 262.0 Z"
+          fill="#FFFFFF" stroke="#1D1D1F" stroke-width="4.5" stroke-linejoin="round" />
+    <!-- Subtle Shoulder Blade & Hem Detail -->
+    <path d="M 141.5 320.0 Q 155.5 354.0 149.5 388.0
+             M 233.5 320.0 Q 219.5 354.0 225.5 388.0"
+          fill="none" stroke="#1D1D1F" stroke-width="2.4" stroke-linecap="round" opacity="0.55" />
+    <!-- Head & Hair (Back View) -->
+    <path d="M 131.5 160.0 C 125.5 98.0, 249.5 98.0, 243.5 160.0 L 241.5 244.0 Q 187.5 256.0 133.5 244.0 Z" fill="#FFFFFF" stroke="#1D1D1F" stroke-width="4.5" stroke-linejoin="round" />
+  </g>
+</svg>

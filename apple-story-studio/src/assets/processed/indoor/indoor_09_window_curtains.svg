@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="340" height="340" viewBox="0 0 340 340" role="img" aria-labelledby="asset-title asset-desc">
+  <title id="asset-title">Indoor - Window with Curtains</title>
+  <desc id="asset-desc">Minimalist hand-drawn framed window with draped side curtains.</desc>
+  <style>
+    .ink { fill: #FFFFFF; stroke: #111111; stroke-width: 3.2; stroke-linecap: round; stroke-linejoin: round; }
+    .ink-rear { fill: #F2F2F5; stroke: #111111; stroke-width: 3.0; stroke-linecap: round; stroke-linejoin: round; }
+    .ink-line { fill: none; stroke: #111111; stroke-width: 3.0; stroke-linecap: round; stroke-linejoin: round; }
+    .ink-thin { fill: none; stroke: #111111; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
+    .ink-solid { fill: #111111; stroke: #111111; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
+    @media (prefers-reduced-motion: reduce) { * { animation: none !important; } }
+
+  </style>
+  <g id="part-window">
+    <rect x="64" y="54" width="212" height="224" class="ink" />
+    <rect x="78" y="68" width="184" height="196" class="ink-rear" />
+    <line x1="170" y1="68" x2="170" y2="264" class="ink-line" />
+    <line x1="78" y1="166" x2="262" y2="166" class="ink-line" />
+    <!-- Sill -->
+    <rect x="52" y="274" width="236" height="14" rx="3" class="ink" />
+    <!-- Curtain Rod -->
+    <line x1="28" y1="42" x2="312" y2="42" class="ink-line" />
+    <circle cx="28" cy="42" r="5" class="ink" />
+    <circle cx="312" cy="42" r="5" class="ink" />
+    <!-- Left Curtain -->
+    <path class="ink" d="M46 42 L112 42 C108 112 96 164 68 188 C92 214 96 254 96 298 L46 298 Z" />
+    <path class="ink-thin" d="M68 42 C66 108 60 154 52 184 M88 42 C86 104 78 148 64 176" />
+    <!-- Right Curtain -->
+    <path class="ink" d="M294 42 L228 42 C232 112 244 164 272 188 C248 214 244 254 244 298 L294 298 Z" />
+    <path class="ink-thin" d="M272 42 C274 108 280 154 288 184 M252 42 C254 104 262 148 276 176" />
+  </g>
+</svg>

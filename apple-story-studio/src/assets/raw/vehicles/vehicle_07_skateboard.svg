@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="320" height="120" viewBox="0 0 320 120" role="img" aria-labelledby="asset-title asset-desc">
+  <title id="asset-title">Vehicle - Skateboard</title>
+  <desc id="asset-desc">Minimalist hand-drawn side-view skateboard with circular rotating wheels.</desc>
+  <style>
+    .ink { fill: #FFFFFF; stroke: #111111; stroke-width: 3.2; stroke-linecap: round; stroke-linejoin: round; }
+    .ink-rear { fill: #F2F2F5; stroke: #111111; stroke-width: 3.0; stroke-linecap: round; stroke-linejoin: round; }
+    .ink-line { fill: none; stroke: #111111; stroke-width: 3.0; stroke-linecap: round; stroke-linejoin: round; }
+    .ink-thin { fill: none; stroke: #111111; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
+    .ink-solid { fill: #111111; stroke: #111111; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
+    
+
+    #wheel-rear  {  }
+    #wheel-front {  }
+    
+  </style>
+  <g id="part-deck">
+    <path class="ink" d="M26 44 C38 56 54 62 76 62 L244 62 C266 62 282 56 294 44 C298 48 296 54 288 60 C274 70 258 74 242 74 L78 74 C62 74 46 70 32 60 C24 54 22 48 26 44 Z" />
+    <!-- Trucks -->
+    <path class="ink" d="M84 74 L106 74 L100 88 L90 88 Z" />
+    <path class="ink" d="M214 74 L236 74 L230 88 L220 88 Z" />
+  </g>
+  <g id="wheel-rear" style="transform-origin: 95px 92px;">
+    <circle cx="95" cy="92" r="14" class="ink" />
+    <circle cx="95" cy="92" r="8.1" class="ink-rear" />
+    <line x1="87.7" y1="92" x2="102.3" y2="92" class="ink-thin" />
+    <line x1="95" y1="84.7" x2="95" y2="99.3" class="ink-thin" />
+    <circle cx="95" cy="92" r="3.5" fill="#111111" />
+  </g>
+  <g id="wheel-front" style="transform-origin: 225px 92px;">
+    <circle cx="225" cy="92" r="14" class="ink" />
+    <circle cx="225" cy="92" r="8.1" class="ink-rear" />
+    <line x1="217.7" y1="92" x2="232.3" y2="92" class="ink-thin" />
+    <line x1="225" y1="84.7" x2="225" y2="99.3" class="ink-thin" />
+    <circle cx="225" cy="92" r="3.5" fill="#111111" />
+  </g>
+</svg>

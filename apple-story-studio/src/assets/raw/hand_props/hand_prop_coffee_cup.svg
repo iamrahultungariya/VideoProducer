@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="120" height="140" viewBox="0 0 120 140" role="img" aria-labelledby="asset-title asset-desc">
+  <title id="asset-title">Hand Prop - Takeaway Coffee Cup</title>
+  <desc id="asset-desc">Minimalist hand-drawn coffee cup with lid, sleeve, and animated steam.</desc>
+  <style>
+    .ink { fill: #FFFFFF; stroke: #111111; stroke-width: 3.2; stroke-linecap: round; stroke-linejoin: round; }
+    .ink-rear { fill: #EFEFF4; stroke: #111111; stroke-width: 3.0; stroke-linecap: round; stroke-linejoin: round; }
+    .ink-line { fill: none; stroke: #111111; stroke-width: 2.6; stroke-linecap: round; }
+    .steam {  }
+    .steam-2 {  }
+    
+    
+  </style>
+  <g id="layer-steam">
+    <path class="ink-line steam" d="M52 28 C48 20 56 14 52 6" />
+    <path class="ink-line steam-2" d="M68 28 C64 20 72 14 68 6" />
+  </g>
+  <g id="part-cup">
+    <path class="ink" d="M34 52 L86 52 L78 124 C77 128 43 128 42 124 Z" />
+    <path class="ink-rear" d="M37 74 L83 74 L81 102 L39 102 Z" />
+    <path class="ink" d="M29 44 L91 44 L91 52 L29 52 Z" />
+    <path class="ink" d="M36 36 L84 36 L88 44 L32 44 Z" />
+  </g>
+</svg>

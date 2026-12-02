@@ -23,6 +23,9 @@ export const ActionSchema = z.enum([
 
 export const TimeOfDaySchema = z.enum(['day', 'sunset', 'night']);
 export const WeatherModeSchema = z.enum(['clear', 'breeze', 'rain']);
+export const GestureSchema = z.enum(['none', 'explain', 'point', 'open_palm', 'wave', 'think']);
+export const CharacterViewSchema = z.enum(['auto', 'front', 'side', 'back']);
+export const ShotTypeSchema = z.enum(['wide', 'medium', 'closeup', 'ots', 'tracking']);
 
 export const CharacterActorSchema = z.object({
   uid: z.string(),
@@ -35,6 +38,8 @@ export const CharacterActorSchema = z.object({
   facing: z.enum(['left', 'right']).default('right'),
   action: ActionSchema.default('idle'),
   emotion: EmotionSchema.default('neutral'),
+  gesture: GestureSchema.optional(),
+  view: CharacterViewSchema.optional(),
   speaking: z.boolean().default(false),
   speechSeed: z.number().default(1),
   boil: z.boolean().default(true),
@@ -121,6 +126,9 @@ export const SceneSpecSchema = z.object({
   fallingLeavesCount: z.number().min(0).max(40).default(8),
   groundY: z.number().default(820),
   cardLabel: z.string().optional(),
+  shotType: ShotTypeSchema.optional(),
+  otsAutoSwitch: z.boolean().optional(),
+  directorNote: z.string().optional(),
   camera: CameraSpecSchema.default({}),
   props: z.array(WorldPropInstanceSchema).default([]),
   vehicles: z.array(VehicleInstanceSchema).default([]),
@@ -156,6 +164,9 @@ export const StoryCompositionPropsSchema = z.object({
 
 export type EmotionState = z.infer<typeof EmotionSchema>;
 export type ActionState = z.infer<typeof ActionSchema>;
+export type GestureState = z.infer<typeof GestureSchema>;
+export type CharacterView = z.infer<typeof CharacterViewSchema>;
+export type ShotType = z.infer<typeof ShotTypeSchema>;
 export type TimeOfDay = z.infer<typeof TimeOfDaySchema>;
 export type WeatherMode = z.infer<typeof WeatherModeSchema>;
 export type CharacterActor = z.infer<typeof CharacterActorSchema>;

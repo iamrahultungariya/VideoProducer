@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="220" height="320" viewBox="0 0 220 320" role="img" aria-labelledby="asset-title asset-desc">
+  <title id="asset-title">Street Prop - Street Signboard</title>
+  <desc id="asset-desc">Minimalist hand-drawn directional street signpost.</desc>
+  <style>
+    .ink { fill: #FFFFFF; stroke: #111111; stroke-width: 3.2; stroke-linecap: round; stroke-linejoin: round; }
+    .ink-rear { fill: #F2F2F5; stroke: #111111; stroke-width: 3.0; stroke-linecap: round; stroke-linejoin: round; }
+    .ink-line { fill: none; stroke: #111111; stroke-width: 3.0; stroke-linecap: round; stroke-linejoin: round; }
+    .ink-thin { fill: none; stroke: #111111; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
+    .ink-solid { fill: #111111; stroke: #111111; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
+    
+
+  </style>
+  <g id="part-signpost">
+    <rect x="104" y="42" width="12" height="248" class="ink" />
+    <ellipse cx="110" cy="292" rx="28" ry="6" class="ink-rear" />
+    <circle cx="110" cy="36" r="8" class="ink" />
+    <!-- Right arrow sign -->
+    <path class="ink" d="M74 66 L176 66 L194 84 L176 102 L74 102 Z" />
+    <path class="ink-thin" d="M92 80 L158 80 M92 90 L142 90" />
+    <!-- Left arrow sign -->
+    <path class="ink" d="M148 118 L46 118 L28 136 L46 154 L148 154 Z" />
+    <path class="ink-thin" d="M62 132 L132 132 M74 142 L132 142" />
+  </g>
+</svg>

@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="360" viewBox="0 0 1600 360" role="img" aria-labelledby="asset-title asset-desc">
+  <title id="asset-title">Nature - Distant Mountain and City Skyline</title>
+  <desc id="asset-desc">Minimalist wide parallax-ready distant mountain range and city skyline silhouette.</desc>
+  <style>
+    .ink { fill: #FFFFFF; stroke: #111111; stroke-width: 3.2; stroke-linecap: round; stroke-linejoin: round; }
+    .ink-rear { fill: #F2F2F5; stroke: #111111; stroke-width: 3.0; stroke-linecap: round; stroke-linejoin: round; }
+    .ink-line { fill: none; stroke: #111111; stroke-width: 3.0; stroke-linecap: round; stroke-linejoin: round; }
+    .ink-thin { fill: none; stroke: #111111; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
+    .ink-solid { fill: #111111; stroke: #111111; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
+    @media (prefers-reduced-motion: reduce) { * { animation: none !important; } }
+
+  </style>
+  <g id="layer-mountains">
+    <path class="ink-rear" d="M0 340 L0 264 L170 148 L310 228 L490 110 L690 232 L880 156 L1080 248 L1270 132 L1450 224 L1600 174 L1600 340 Z" />
+    <path class="ink-thin" d="M490 110 L516 174 M1270 132 L1292 188 M170 148 L188 196" />
+  </g>
+  <g id="layer-skyline">
+    <path class="ink" d="M0 340 L0 296 L78 296 L78 246 L132 246 L132 280 L196 280 L196 210 L254 210 L254 290 L330 290 L330 234 L388 234 L388 188 L434 188 L434 274 L520 274 L520 250 L580 250 L580 294 L680 294 L680 220 L748 220 L748 164 L806 164 L806 244 L868 244 L868 288 L964 288 L964 218 L1030 218 L1030 262 L1116 262 L1116 196 L1182 196 L1182 282 L1280 282 L1280 236 L1356 236 L1356 292 L1458 292 L1458 224 L1528 224 L1528 286 L1600 286 L1600 340 Z" />
+    <line x1="0" y1="340" x2="1600" y2="340" class="ink-line" />
+  </g>
+</svg>

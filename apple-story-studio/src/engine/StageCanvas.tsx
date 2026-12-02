@@ -2,7 +2,7 @@ import React from 'react';
 import { interpolate, useCurrentFrame, useVideoConfig } from 'remotion';
 import { noise2D } from '@remotion/noise';
 import { ASSET_CATALOG } from '../registry/assetCatalog';
-import { APPLE_THEME } from '../theme/tokens';
+import { APPLE_THEME, resolveInkPalette } from '../theme/tokens';
 import type { TimeOfDay, WeatherMode } from '../schema/story.schema';
 
 interface StageCanvasProps {
@@ -19,9 +19,11 @@ const FallingLeavesLayer: React.FC<{
   windStrength: number;
   groundY: number;
   width: number;
-}> = ({ count, windStrength, groundY, width }) => {
+  timeOfDay: TimeOfDay;
+}> = ({ count, windStrength, groundY, width, timeOfDay }) => {
   const frame = useCurrentFrame();
   if (count <= 0) return null;
+  const palette = resolveInkPalette(timeOfDay);
 
   const leaves = Array.from({ length: count }, (_, idx) => {
     const seed = idx * 17.3 + 5.1;
@@ -42,8 +44,7 @@ const FallingLeavesLayer: React.FC<{
       extrapolateRight: 'clamp',
     });
 
-    // Warm Apple autumn / muted olive palette matching hand-drawn aesthetic
-    const leafColor = idx % 3 === 0 ? '#D99B26' : idx % 3 === 1 ? '#7D9B76' : '#8E8E93';
+    const leafColor = palette.leafColors[idx % palette.leafColors.length];
 
     return (
       <svg
@@ -74,12 +75,14 @@ const FallingLeavesLayer: React.FC<{
   return <>{leaves}</>;
 };
 
-const RainOverlay: React.FC<{ width: number; groundY: number; windStrength: number }> = ({
-  width,
-  groundY,
-  windStrength,
-}) => {
+const RainOverlay: React.FC<{
+  width: number;
+  groundY: number;
+  windStrength: number;
+  timeOfDay: TimeOfDay;
+}> = ({ width, groundY, windStrength, timeOfDay }) => {
   const frame = useCurrentFrame();
+  const palette = resolveInkPalette(timeOfDay);
   const drops = Array.from({ length: 42 }, (_, idx) => {
     const cycle = 34;
     const offset = (idx * 11.7) % cycle;
@@ -95,7 +98,7 @@ const RainOverlay: React.FC<{ width: number; groundY: number; windStrength: numb
         y1={y}
         x2={x - 6 - windStrength * 6}
         y2={y + len}
-        stroke={APPLE_THEME.colors.accents.sky}
+        stroke={palette.rainStroke}
         strokeWidth={1.6}
         strokeLinecap="round"
         strokeOpacity={0.55}
@@ -126,11 +129,8 @@ export const StageCanvas: React.FC<StageCanvasProps> = ({
   const { width, height } = useVideoConfig();
 
   const isNight = timeOfDay === 'night';
-  const skyBg = isNight
-    ? `linear-gradient(180deg, #161618 0%, #242428 78%)`
-    : timeOfDay === 'sunset'
-      ? `linear-gradient(180deg, #FDEBD6 0%, #FFF7EC 52%, #FBFBFD 84%)`
-      : `linear-gradient(180deg, #EAF2FB 0%, #F5F8FC 54%, #FBFBFD 84%)`;
+  const palette = resolveInkPalette(timeOfDay);
+  const skyBg = palette.skyGradient;
 
   const sun = ASSET_CATALOG.nature.sun_01;
   const c1 = ASSET_CATALOG.nature.cloud_01;
@@ -145,7 +145,7 @@ export const StageCanvas: React.FC<StageCanvasProps> = ({
 
   const cloudInk = isNight ? '#8E8E93' : '#3A3A3C';
   const cloudFill = isNight ? '#242428' : '#FFFFFF';
-  const horizonColor = isNight ? '#202024' : timeOfDay === 'sunset' ? '#F3E6D8' : '#E5EBF2';
+  const horizonColor = palette.horizonColor;
 
   return (
     <div
@@ -167,10 +167,7 @@ export const StageCanvas: React.FC<StageCanvasProps> = ({
             top: -120,
             width: 960,
             height: 760,
-            background:
-              timeOfDay === 'sunset'
-                ? 'radial-gradient(circle at 75% 25%, rgba(255,179,71,0.26) 0%, rgba(255,179,71,0) 70%)'
-                : 'radial-gradient(circle at 75% 25%, rgba(255,224,130,0.24) 0%, rgba(255,224,130,0) 70%)',
+            background: palette.sunBloom,
             pointerEvents: 'none',
           }}
         />
@@ -216,7 +213,7 @@ export const StageCanvas: React.FC<StageCanvasProps> = ({
             width={148}
             height={148}
           >
-            <path d={sun.backingPath} fill="#FFF0A8" />
+            <path d={sun.backingPath} fill={palette.sunBacking} />
             <g fill="#1D1D1F" fillRule="evenodd">
               <path d={sun.corePath} />
             </g>
@@ -296,10 +293,16 @@ export const StageCanvas: React.FC<StageCanvasProps> = ({
           windStrength={windStrength}
           groundY={groundY}
           width={width}
+          timeOfDay={timeOfDay}
         />
       )}
       {weather === 'rain' && (
-        <RainOverlay width={width} groundY={groundY} windStrength={windStrength} />
+        <RainOverlay
+          width={width}
+          groundY={groundY}
+          windStrength={windStrength}
+          timeOfDay={timeOfDay}
+        />
       )}
     </div>
   );

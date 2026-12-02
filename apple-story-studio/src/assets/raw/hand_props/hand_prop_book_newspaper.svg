@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="240" height="140" viewBox="0 0 240 140" role="img" aria-labelledby="asset-title asset-desc">
+  <title id="asset-title">Hand Prop - Book and Newspaper</title>
+  <desc id="asset-desc">Minimalist hand-drawn open book and folded newspaper props.</desc>
+  <style>
+    .ink { fill: #FFFFFF; stroke: #111111; stroke-width: 3.2; stroke-linecap: round; stroke-linejoin: round; }
+    .ink-rear { fill: #EFEFF4; stroke: #111111; stroke-width: 2.4; }
+    .ink-line { fill: none; stroke: #111111; stroke-width: 2.4; stroke-linecap: round; }
+  </style>
+  <g id="part-book">
+    <path class="ink" d="M20 38 C42 32 60 36 70 44 L70 108 C58 100 40 98 20 104 Z" />
+    <path class="ink" d="M120 38 C98 32 80 36 70 44 L70 108 C82 100 100 98 120 104 Z" />
+    <path class="ink-line" d="M30 56 L58 54 M30 68 L58 66 M30 80 L54 78 M82 54 L110 56 M82 66 L110 68 M82 78 L104 80" />
+  </g>
+  <g id="part-newspaper">
+    <path class="ink" d="M148 34 L218 28 L224 106 L154 112 Z" />
+    <rect x="158" y="42" width="26" height="20" class="ink-rear" />
+    <path class="ink-line" d="M190 46 L212 44 M190 56 L212 54 M160 74 L214 70 M161 86 L215 82 M162 98 L198 95" />
+  </g>
+</svg>

@@ -1,0 +1,62 @@
+{
+  "sharma_s4_uncle": {
+    "src": "audio/story_5min/sharma_s4_uncle.wav",
+    "durationSec": 5.36,
+    "frames": 161
+  },
+  "kabir_s3_taunt": {
+    "src": "audio/story_5min/kabir_s3_taunt.wav",
+    "durationSec": 2.75,
+    "frames": 83
+  },
+  "meera_s1_call": {
+    "src": "audio/story_5min/meera_s1_call.wav",
+    "durationSec": 3.04,
+    "frames": 92
+  },
+  "meera_s5_roast": {
+    "src": "audio/story_5min/meera_s5_roast.wav",
+    "durationSec": 4.34,
+    "frames": 131
+  },
+  "meera_s6_twist": {
+    "src": "audio/story_5min/meera_s6_twist.wav",
+    "durationSec": 4.04,
+    "frames": 122
+  },
+  "rohan_s1_lie": {
+    "src": "audio/story_5min/rohan_s1_lie.wav",
+    "durationSec": 2.54,
+    "frames": 77
+  },
+  "rohan_s2_sprint": {
+    "src": "audio/story_5min/rohan_s2_sprint.wav",
+    "durationSec": 7.01,
+    "frames": 211
+  },
+  "rohan_s3_timing": {
+    "src": "audio/story_5min/rohan_s3_timing.wav",
+    "durationSec": 3.99,
+    "frames": 120
+  },
+  "rohan_s3_dinner": {
+    "src": "audio/story_5min/rohan_s3_dinner.wav",
+    "durationSec": 2.88,
+    "frames": 87
+  },
+  "rohan_s4_escape": {
+    "src": "audio/story_5min/rohan_s4_escape.wav",
+    "durationSec": 4.53,
+    "frames": 136
+  },
+  "rohan_s5_sorry": {
+    "src": "audio/story_5min/rohan_s5_sorry.wav",
+    "durationSec": 2.15,
+    "frames": 65
+  },
+  "rohan_s6_wait": {
+    "src": "audio/story_5min/rohan_s6_wait.wav",
+    "durationSec": 2.4,
+    "frames": 72
+  }
+}

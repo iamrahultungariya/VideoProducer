@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="520" height="420" viewBox="0 0 520 420" role="img" aria-labelledby="asset-title asset-desc">
+  <title id="asset-title">Building - School and Library</title>
+  <desc id="asset-desc">Minimalist hand-drawn classic school and library building with pediment, clock, and columns.</desc>
+  <style>
+    .ink { fill: #FFFFFF; stroke: #111111; stroke-width: 3.2; stroke-linecap: round; stroke-linejoin: round; }
+    .ink-rear { fill: #F2F2F5; stroke: #111111; stroke-width: 3.0; stroke-linecap: round; stroke-linejoin: round; }
+    .ink-line { fill: none; stroke: #111111; stroke-width: 3.0; stroke-linecap: round; stroke-linejoin: round; }
+    .ink-thin { fill: none; stroke: #111111; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
+    .ink-solid { fill: #111111; stroke: #111111; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
+    @media (prefers-reduced-motion: reduce) { * { animation: none !important; } }
+
+  </style>
+  <g id="part-school">
+    <!-- Wings -->
+    <rect x="34" y="172" width="452" height="218" class="ink" />
+    <rect x="28" y="158" width="464" height="16" class="ink-rear" />
+    <!-- Central Pavilion -->
+    <rect x="150" y="128" width="220" height="262" class="ink" />
+    <polygon points="132,128 260,52 388,128" class="ink" />
+    <!-- Roof Clock -->
+    <circle cx="260" cy="100" r="18" class="ink-rear" />
+    <path class="ink-thin" d="M260 100 L260 89 M260 100 L269 103" />
+    <!-- Columns -->
+    <rect x="166" y="148" width="18" height="226" class="ink-rear" />
+    <rect x="336" y="148" width="18" height="226" class="ink-rear" />
+    <!-- Double Arched Entrance -->
+    <path class="ink" d="M214 374 L214 282 C214 252 306 252 306 282 L306 374 Z" />
+    <line x1="260" y1="260" x2="260" y2="374" class="ink-line" />
+    <!-- Steps -->
+    <rect x="192" y="374" width="136" height="10" class="ink" />
+    <rect x="180" y="384" width="160" height="10" class="ink" />
+    <!-- Wing Windows -->
+    <rect x="64" y="196" width="56" height="62" class="ink-rear" />
+    <rect x="64" y="284" width="56" height="62" class="ink-rear" />
+    <rect x="400" y="196" width="56" height="62" class="ink-rear" />
+    <rect x="400" y="284" width="56" height="62" class="ink-rear" />
+    <path class="ink-thin" d="M92 196 L92 258 M64 227 L120 227 M92 284 L92 346 M64 315 L120 315" />
+    <path class="ink-thin" d="M428 196 L428 258 M400 227 L456 227 M428 284 L428 346 M400 315 L456 315" />
+    <line x1="16" y1="394" x2="504" y2="394" class="ink-line" />
+  </g>
+</svg>

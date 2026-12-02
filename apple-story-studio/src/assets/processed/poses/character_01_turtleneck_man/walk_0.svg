@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="397" height="1157" viewBox="0.0 0.0 397 1157">
+  <title>Character 1 - Turtleneck Man - Walk 0</title>
+  <g id="walk-frame-0" transform="translate(0 4) rotate(5.0 198.5 620.0)">
+    <ellipse cx="273.9" cy="503.9" rx="12" ry="10" fill="#EFEFF4" stroke="#1D1D1F" stroke-width="3.8" />
+    <path d="M 179.7 278.8 L 206.7 420.3 L 234.3 415.7 L 213.3 273.2 Z" fill="#EFEFF4" stroke="#1D1D1F" stroke-width="4.2" stroke-linejoin="round" />
+    <path d="M 209.5 424.9 L 258.0 497.3 L 275.0 486.7 L 231.5 411.1 Z" fill="#EFEFF4" stroke="#1D1D1F" stroke-width="4.2" stroke-linejoin="round" />
+    <circle cx="220.5" cy="418.0" r="12" fill="#EFEFF4" />
+    <path d="M 109.5 1079.8 L 100.5 1102.0 L 154.3 1123.7 Q 160.7 1113.4 137.3 1091.0 Z" fill="#EFEFF4" stroke="#1D1D1F" stroke-width="4.2" stroke-linejoin="round" />
+    <path d="M 173.7 616.6 L 152.7 805.3 L 192.3 810.7 L 223.3 623.4 Z" fill="#EFEFF4" stroke="#1D1D1F" stroke-width="4.4" stroke-linejoin="round" />
+    <path d="M 153.8 804.6 L 108.7 1082.5 L 136.3 1087.5 L 191.2 811.4 Z" fill="#EFEFF4" stroke="#1D1D1F" stroke-width="4.4" stroke-linejoin="round" />
+    <circle cx="172.5" cy="808.0" r="18" fill="#EFEFF4" />
+    <path d="M 268.9 1092.4 L 274.7 1115.7 L 331.0 1101.6 Q 330.0 1089.5 298.0 1085.1 Z" fill="#FFFFFF" stroke="#1D1D1F" stroke-width="4.2" stroke-linejoin="round" />
+    <path d="M 174.2 625.9 L 225.1 812.8 L 263.9 803.2 L 222.8 614.1 Z" fill="#FFFFFF" stroke="#1D1D1F" stroke-width="4.4" stroke-linejoin="round" />
+    <path d="M 225.7 810.5 L 268.6 1090.9 L 296.4 1087.1 L 263.3 805.5 Z" fill="#FFFFFF" stroke="#1D1D1F" stroke-width="4.4" stroke-linejoin="round" />
+    <circle cx="244.5" cy="808.0" r="18" fill="#FFFFFF" />
+    
+    <rect x="180.5" y="222.0" width="36" height="36" rx="7" fill="#FFFFFF" stroke="#1D1D1F" stroke-width="4" />
+    <path d="M 164.5 252.0
+             Q 198.5 242.0 232.5 254.0
+             L 236.5 628.0
+             Q 198.5 636.0 160.5 628.0 Z"
+          fill="#FFFFFF" stroke="#1D1D1F" stroke-width="4.5" stroke-linejoin="round" />
+    <path d="M 160.5 150.0 C 158.5 92.0, 250.5 92.0, 254.5 146.0 L 263.5 170.0 L 252.5 176.0 C 252.5 208.0, 226.5 222.0, 198.5 218.0 C 170.5 214.0, 162.5 184.0, 160.5 150.0 Z" fill="#FFFFFF" stroke="#1D1D1F" stroke-width="4.5" stroke-linejoin="round" />
+    <ellipse cx="180.5" cy="168.0" rx="8" ry="13" fill="#FFFFFF" stroke="#1D1D1F" stroke-width="3.6" />
+    <circle cx="232.5" cy="154.0" r="4.2" fill="#1D1D1F" /><path d="M 222.5 142.0 Q 232.5 138.0 242.5 144.0" fill="none" stroke="#1D1D1F" stroke-width="3" stroke-linecap="round" />
+    <path d="M 158.5 152.0 C 152.5 88.0, 250.5 88.0, 252.5 138.0 Q 222.5 124.0 192.5 140.0 Q 170.5 150.0 158.5 152.0 Z" fill="#EFEFF4" stroke="#1D1D1F" stroke-width="4" stroke-linejoin="round" />
+    <ellipse cx="221.6" cy="529.0" rx="12" ry="10" fill="#FFFFFF" stroke="#1D1D1F" stroke-width="3.8" />
+    <path d="M 177.6 274.4 L 166.6 422.7 L 194.4 425.3 L 211.4 277.6 Z" fill="#FFFFFF" stroke="#1D1D1F" stroke-width="4.2" stroke-linejoin="round" />
+    <path d="M 168.4 428.7 L 207.2 519.6 L 225.8 512.4 L 192.6 419.3 Z" fill="#FFFFFF" stroke="#1D1D1F" stroke-width="4.2" stroke-linejoin="round" />
+    <circle cx="180.5" cy="424.0" r="12" fill="#FFFFFF" />
+  </g>
+</svg>

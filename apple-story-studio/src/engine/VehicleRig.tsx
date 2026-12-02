@@ -2,6 +2,7 @@ import React from 'react';
 import { Easing, interpolate, useCurrentFrame, useVideoConfig } from 'remotion';
 import { noise2D } from '@remotion/noise';
 import { ASSET_CATALOG } from '../registry/assetCatalog';
+import { CANONICAL_HEIGHT_PX, MONOCHROME_MODE, getCanonicalScale, resolveInkPalette } from '../theme/tokens';
 import { SoftShadowEllipse } from './SketchFilter';
 import type { TimeOfDay, VehicleInstance } from '../schema/story.schema';
 
@@ -17,8 +18,16 @@ export const VehicleRig: React.FC<{
   if (!asset) return null;
 
   const [, , vw, vh] = asset.viewBox;
-  const w = vw * vehicle.scale;
-  const h = vh * vehicle.scale;
+  const targetHeight =
+    vehicle.assetId === 'vehicle_02_bicycle'
+      ? CANONICAL_HEIGHT_PX.bicycle
+      : vehicle.assetId === 'vehicle_03_scooter'
+        ? CANONICAL_HEIGHT_PX.scooter
+        : CANONICAL_HEIGHT_PX.car;
+  const effectiveScale =
+    vehicle.scale >= 0.85 ? getCanonicalScale(vh, targetHeight) * vehicle.scale : vehicle.scale;
+  const w = vw * effectiveScale;
+  const h = vh * effectiveScale;
 
   const endX = vehicle.toX ?? vehicle.x;
   const travelProgress = interpolate(frame, [0, Math.max(1, durationFrames - 1)], [0, 1], {
@@ -33,7 +42,7 @@ export const VehicleRig: React.FC<{
 
   // Deterministic wheel rotation synced to exact travel distance!
   const wheelAngleDeg =
-    ((Math.abs(deltaX) / Math.max(12, asset.wheelRadius * vehicle.scale)) * (180 / Math.PI)) *
+    ((Math.abs(deltaX) / Math.max(12, asset.wheelRadius * effectiveScale)) * (180 / Math.PI)) *
     (vehicle.facing === 'right' ? 1 : -1) *
     direction;
 
@@ -49,9 +58,9 @@ export const VehicleRig: React.FC<{
   // Original car/scooter/bike face right in SVG coordinates; flip if facing left
   const flipX = vehicle.facing === 'left' ? -1 : 1;
 
-  const isNight = timeOfDay === 'night';
-  const ink = isNight ? '#F2F2F7' : '#1D1D1F';
-  const backingFill = isNight ? '#232326' : '#FFFFFF';
+  const palette = resolveInkPalette(timeOfDay);
+  const ink = palette.ink;
+  const backingFill = timeOfDay === 'night' ? '#232326' : palette.frontFill;
 
   return (
     <>
@@ -59,7 +68,7 @@ export const VehicleRig: React.FC<{
         x={currentX}
         y={vehicle.y}
         rx={w * 0.42}
-        ry={12 * vehicle.scale}
+        ry={12 * effectiveScale}
         opacity={0.15}
       />
       <div
@@ -83,8 +92,9 @@ export const VehicleRig: React.FC<{
               top: '48%',
               width: 180 * vehicle.scale,
               height: 90 * vehicle.scale,
-              background:
-                'linear-gradient(90deg, rgba(255,214,10,0.45) 0%, rgba(255,214,10,0) 100%)',
+              background: MONOCHROME_MODE
+                ? 'linear-gradient(90deg, rgba(255,255,255,0.42) 0%, rgba(255,255,255,0) 100%)'
+                : 'linear-gradient(90deg, rgba(255,214,10,0.45) 0%, rgba(255,214,10,0) 100%)',
               clipPath: 'polygon(0% 35%, 100% 0%, 100% 100%, 0% 65%)',
               pointerEvents: 'none',
             }}

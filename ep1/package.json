@@ -1,0 +1,49 @@
+{
+  "name": "apple-story-studio",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Reusable Apple-style minimal light-theme Remotion animation story & shorts studio",
+  "scripts": {
+    "dev": "npx remotion studio src/index.ts",
+    "studio:ui": "vite",
+    "studio:build": "vite build",
+    "build": "npx remotion bundle src/index.ts",
+    "prep:assets": "python scripts/prep_assets.py",
+    "gen:audio": "python scripts/generate_demo_audio.py",
+    "render:story": "npx remotion render src/index.ts Story16x9 out/story-16x9.mp4",
+    "render:short": "npx remotion render src/index.ts Short9x16 out/short-9x16.mp4",
+    "render:creator": "npx remotion render src/index.ts CreatorShort9x16 out/creator-short-9x16.mp4",
+    "still:story": "npx remotion still src/index.ts Story16x9 out/preview-story.png --frame=45",
+    "still:short": "npx remotion still src/index.ts Short9x16 out/preview-short.png --frame=45",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "@remotion/cli": "4.0.548",
+    "@remotion/media-utils": "4.0.548",
+    "@remotion/noise": "4.0.548",
+    "@remotion/paths": "4.0.548",
+    "@remotion/player": "4.0.548",
+    "@remotion/transitions": "4.0.548",
+    "framer-motion": "^14.14.0",
+    "lucide-react": "^0.511.0",
+    "react": "19.0.0",
+    "react-dom": "19.0.0",
+    "remotion": "4.0.548",
+    "zod": "^3.24.2",
+    "zundo": "^2.3.0",
+    "zustand": "^5.0.3"
+  },
+  "devDependencies": {
+    "@tailwindcss/vite": "^4.3.5",
+    "@types/react": "19.0.10",
+    "@types/react-dom": "19.0.4",
+    "@vitejs/plugin-react": "^4.4.1",
+    "tailwindcss": "^4.3.5",
+    "typescript": "^5.8.2",
+    "vite": "^6.3.5"
+  },
+  "allowScripts": {
+    "esbuild@0.28.1": true,
+    "esbuild@0.25.12": true
+  }
+}

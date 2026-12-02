@@ -2,7 +2,13 @@ import React from 'react';
 import { Easing, interpolate, spring, useCurrentFrame, useVideoConfig } from 'remotion';
 import { noise2D } from '@remotion/noise';
 import { ASSET_CATALOG, type CharacterAsset } from '../registry/assetCatalog';
-import { APPLE_THEME } from '../theme/tokens';
+import {
+  APPLE_THEME,
+  CANONICAL_HUMAN_HEIGHT_PX,
+  MONOCHROME_MODE,
+  getCanonicalScale,
+  resolveInkPalette,
+} from '../theme/tokens';
 import { computeExpressionSvgParts } from './expressionPaths';
 import { SoftShadowEllipse } from './SketchFilter';
 import { useAudioEnergy } from './AudioEnergyContext';
@@ -104,7 +110,7 @@ export const FaceExpressionOverlay: React.FC<FaceOverlayProps> = ({
             <path
               key={idx}
               d={t.d}
-              fill={APPLE_THEME.colors.accents.sky}
+              fill={MONOCHROME_MODE ? '#8E8E93' : APPLE_THEME.colors.accents.sky}
               opacity={t.opacity}
             />
           ))}
@@ -113,7 +119,7 @@ export const FaceExpressionOverlay: React.FC<FaceOverlayProps> = ({
 
       {parts.angerTransform && parts.angerPaths.length > 0 && (
         <g
-          stroke={APPLE_THEME.colors.accents.red}
+          stroke={MONOCHROME_MODE ? ink : APPLE_THEME.colors.accents.red}
           strokeWidth={2.5}
           strokeLinecap="round"
           fill="none"
@@ -157,7 +163,15 @@ export const CharacterRig: React.FC<{
   actor: CharacterActor;
   durationFrames: number;
   timeOfDay?: TimeOfDay;
-}> = ({ actor, durationFrames, timeOfDay = 'day' }) => {
+  resolvedView?: 'auto' | 'front' | 'side' | 'back';
+  otsScaleMultiplier?: number;
+}> = ({
+  actor,
+  durationFrames,
+  timeOfDay = 'day',
+  resolvedView = 'auto',
+  otsScaleMultiplier = 1,
+}) => {
   const frame = useCurrentFrame();
   const { fps } = useVideoConfig();
   const audioEnergy = useAudioEnergy(actor.uid);
@@ -166,8 +180,12 @@ export const CharacterRig: React.FC<{
   if (!asset) return null;
 
   const [, , vw, vh] = asset.viewBox;
-  const w = vw * actor.scale;
-  const h = vh * actor.scale;
+  // Support canonical scale (scale=1 -> 300px) while preserving legacy raw scales (< 0.6)
+  const effectiveScale =
+    (actor.scale >= 0.6 ? getCanonicalScale(vh, CANONICAL_HUMAN_HEIGHT_PX) * actor.scale : actor.scale) *
+    otsScaleMultiplier;
+  const w = vw * effectiveScale;
+  const h = vh * effectiveScale;
 
   // Position interpolation
   const endX = actor.toX ?? actor.x;
@@ -185,7 +203,7 @@ export const CharacterRig: React.FC<{
 
   // Stride-to-Speed Lock (Zero Foot-Sliding) + Continuous Trig Kinematics
   const distance = Math.hypot(endX - actor.x, endY - actor.y);
-  const legLengthPx = Math.max(80, (vh - asset.hipY) * actor.scale);
+  const legLengthPx = Math.max(80, (vh - asset.hipY) * effectiveScale);
   const stridePx = legLengthPx * (isRun ? 1.35 : 0.92);
   const defaultCycleFrames = isRun ? 17 : 29;
   const cycleFrames =
@@ -210,11 +228,23 @@ export const CharacterRig: React.FC<{
   const thighRightDeg = isLocomotion ? -Math.cos(thetaOpp) * thighMax : 0;
   const shinRightDeg = isLocomotion ? Math.max(0, Math.sin(thetaOpp - 0.55)) * shinBendMax : 0;
 
-  // 2-Bone Parent-Child Arm FK (opposite to legs + smooth forearm phase lag!)
+  // Acting-aware speech gate: when audioEnergy is tracked per speaker, only animate
+  // speech/gestures while this character is actively speaking (silence = restrained listening).
+  const isActivelySpeaking =
+    Boolean(actor.speaking) && (audioEnergy === null || audioEnergy > 0.03);
+  const speechDrive = isActivelySpeaking
+    ? audioEnergy !== null
+      ? Math.min(1, 0.35 + audioEnergy * 1.35)
+      : 1
+    : 0;
+
+  // 2-Bone Parent-Child Arm FK (opposite to legs + motivated gesture presets)
   let upperArmLeftDeg = 0;
   let forearmLeftDeg = 0;
   let upperArmRightDeg = 0;
   let forearmRightDeg = 0;
+  const gesture = actor.gesture ?? 'none';
+
   if (isLocomotion) {
     const armMax = isRun ? 28 : 18;
     // Left arm swings opposite to left leg (in phase with right leg)
@@ -223,16 +253,48 @@ export const CharacterRig: React.FC<{
     // Right arm swings opposite to right leg
     upperArmRightDeg = Math.cos(thetaOpp) * armMax;
     forearmRightDeg = -14 - Math.max(0, Math.sin(thetaOpp - 0.35)) * (isRun ? 24 : 14);
-  } else if (actor.action === 'wave') {
-    upperArmLeftDeg = 128 + Math.sin(frame * 0.34) * 16;
-    forearmLeftDeg = 18 + Math.cos(frame * 0.34) * 14;
-    upperArmRightDeg = Math.sin(frame * 0.14 + actor.speechSeed) * 4;
-    forearmRightDeg = -8 + Math.cos(frame * 0.14 + actor.speechSeed) * 6;
-  } else if (actor.action === 'talk') {
-    upperArmLeftDeg = Math.sin(frame * 0.2 + actor.speechSeed) * 8;
-    forearmLeftDeg = -14 + Math.cos(frame * 0.24 + actor.speechSeed) * 12;
-    upperArmRightDeg = -Math.sin(frame * 0.18 + actor.speechSeed + 1.2) * 7;
-    forearmRightDeg = -12 + Math.cos(frame * 0.22 + actor.speechSeed + 1.2) * 10;
+
+    // Blend front arm into conversational gesture only while actively speaking
+    if (isActivelySpeaking && gesture !== 'none') {
+      upperArmLeftDeg = upperArmLeftDeg * 0.35 - 24 + Math.sin(frame * 0.22 + actor.speechSeed) * 8 * speechDrive;
+      forearmLeftDeg = -34 + Math.cos(frame * 0.26 + actor.speechSeed) * 10 * speechDrive;
+    }
+  } else if (actor.action === 'wave' || gesture === 'wave') {
+    // Motivated greeting wave: brief wave during opening beat (frames 0..48), then settle
+    const waveEnvelope = interpolate(frame, [0, 8, 40, 56], [0, 1, 1, 0], {
+      extrapolateLeft: 'clamp',
+      extrapolateRight: 'clamp',
+    });
+    upperArmLeftDeg = waveEnvelope * (124 + Math.sin(frame * 0.32) * 14);
+    forearmLeftDeg = waveEnvelope * (16 + Math.cos(frame * 0.32) * 12);
+    upperArmRightDeg = 2;
+    forearmRightDeg = -6;
+  } else if (!isActivelySpeaking) {
+    // Listener / resting pose: stillness with subtle grounded posture (no robotic waving)
+    upperArmLeftDeg = 2;
+    forearmLeftDeg = -6;
+    upperArmRightDeg = -2;
+    forearmRightDeg = 6;
+  } else if (gesture === 'point') {
+    upperArmLeftDeg = -70 + Math.sin(frame * 0.12 + actor.speechSeed) * 3 * speechDrive;
+    forearmLeftDeg = -8 + Math.cos(frame * 0.12 + actor.speechSeed) * 2 * speechDrive;
+    upperArmRightDeg = 3;
+    forearmRightDeg = -8;
+  } else if (gesture === 'open_palm') {
+    upperArmLeftDeg = -32 + Math.sin(frame * 0.16 + actor.speechSeed) * 5 * speechDrive;
+    forearmLeftDeg = -26 + Math.cos(frame * 0.16 + actor.speechSeed) * 6 * speechDrive;
+    upperArmRightDeg = 24 - Math.sin(frame * 0.16 + actor.speechSeed) * 4 * speechDrive;
+    forearmRightDeg = 20 - Math.cos(frame * 0.16 + actor.speechSeed) * 5 * speechDrive;
+  } else if (gesture === 'think') {
+    upperArmLeftDeg = -46 + Math.sin(frame * 0.08 + actor.speechSeed) * 2;
+    forearmLeftDeg = -64 + Math.cos(frame * 0.08 + actor.speechSeed) * 3;
+    upperArmRightDeg = 4;
+    forearmRightDeg = -10;
+  } else if (gesture === 'explain' || (actor.action === 'talk' && gesture !== 'none')) {
+    upperArmLeftDeg = -16 + Math.sin(frame * 0.18 + actor.speechSeed) * 8 * speechDrive;
+    forearmLeftDeg = -24 + Math.cos(frame * 0.22 + actor.speechSeed) * 10 * speechDrive;
+    upperArmRightDeg = 12 - Math.sin(frame * 0.16 + actor.speechSeed + 1.2) * 6 * speechDrive;
+    forearmRightDeg = 16 + Math.cos(frame * 0.2 + actor.speechSeed + 1.2) * 8 * speechDrive;
   }
 
   // Weight-bearing 2-beat vertical bounce: smooth harmonic (zero inverted high-point)
@@ -255,31 +317,43 @@ export const CharacterRig: React.FC<{
     headCounterDeg = Math.sin(thetaHead) * 1.4;
     shadowPulse = 0.92 + Math.abs(Math.cos(theta)) * 0.14;
   } else if (actor.action === 'talk') {
-    const talkBounce = Math.sin(frame * 0.24 + actor.speechSeed);
-    bobY = -Math.abs(talkBounce) * 3.5 * actor.scale;
-    tiltDeg = noise2D(`talk-tilt-${actor.uid}`, frame * 0.08, actor.speechSeed) * 1.8;
+    if (isActivelySpeaking) {
+      const talkBounce = Math.sin(frame * 0.22 + actor.speechSeed);
+      bobY = -Math.abs(talkBounce) * 2.4 * actor.scale * speechDrive;
+      tiltDeg = noise2D(`talk-tilt-${actor.uid}`, frame * 0.08, actor.speechSeed) * 1.4 * speechDrive;
+    } else {
+      // Listening: subtle breathing only
+      const breath = Math.sin(frame * 0.07 + actor.speechSeed);
+      scaleY = 1 + breath * 0.009;
+      scaleX = 1 - breath * 0.004;
+    }
   } else if (actor.action === 'jump') {
     const jumpLoop = Math.abs(Math.sin(frame * 0.14));
     bobY = -jumpLoop * 55 * actor.scale;
     scaleY = 1 + (jumpLoop > 0.3 ? 0.04 : -0.05);
     scaleX = 1 / scaleY;
   } else if (actor.action === 'wave') {
-    tiltDeg = Math.sin(frame * 0.18) * 2.2;
-    bobY = Math.sin(frame * 0.18) * -2.5 * actor.scale;
+    const waveTiltEnv = interpolate(frame, [0, 8, 40, 56], [0, 1, 1, 0], {
+      extrapolateLeft: 'clamp',
+      extrapolateRight: 'clamp',
+    });
+    tiltDeg = Math.sin(frame * 0.18) * 1.8 * waveTiltEnv;
+    bobY = Math.sin(frame * 0.18) * -2.0 * actor.scale * waveTiltEnv;
   }
 
-  // Emotion posture modifiers
+  // Emotion posture modifiers (restrained, no robotic loops)
   if (actor.emotion === 'crying') {
     const quiver = noise2D(`cry-${actor.uid}`, frame * 0.45, 0) * 2.2;
     tiltDeg += 3.5 + quiver * 0.5;
     bobY += Math.abs(Math.sin(frame * 0.35)) * 3 * actor.scale;
   } else if (actor.emotion === 'happy_laugh') {
-    bobY += Math.abs(Math.sin(frame * 0.38)) * -6 * actor.scale;
+    bobY += -2.5 * actor.scale;
+    tiltDeg += -1.2;
   } else if (actor.emotion === 'sad') {
     tiltDeg += 3.2;
   } else if (actor.emotion === 'surprised') {
-    const pop = spring({ frame: frame % 90, fps, config: { damping: 10, stiffness: 180 } });
-    scaleY *= interpolate(pop, [0, 1], [1.05, 1]);
+    const pop = spring({ frame, fps, config: { damping: 12, stiffness: 180 } });
+    scaleY *= interpolate(pop, [0, 1], [1.04, 1]);
   }
 
   // Auto-blink
@@ -295,10 +369,10 @@ export const CharacterRig: React.FC<{
     : 0;
 
   const flipX = actor.facing === 'left' ? -1 : 1;
-  const isNight = timeOfDay === 'night';
-  const ink = isNight ? '#F2F2F7' : '#1D1D1F';
-  const frontFill = actor.tintFill ?? (isNight ? '#242428' : '#FFFFFF');
-  const rearFill = isNight ? '#19191C' : '#EFEFF4'; // Depth separation on rear limbs!
+  const palette = resolveInkPalette(timeOfDay);
+  const ink = palette.ink;
+  const frontFill = MONOCHROME_MODE ? palette.frontFill : (actor.tintFill ?? palette.frontFill);
+  const rearFill = palette.rearFill; // Depth separation on rear limbs!
 
   const safeUid = actor.uid.replace(/[^a-zA-Z0-9_-]/g, '_');
   const clipThighL = `clip-${safeUid}-thigh-l`;
@@ -324,7 +398,18 @@ export const CharacterRig: React.FC<{
 
   const hasArmLeft = Boolean(asset.armLeftPath && asset.shoulderLeft && asset.elbowLeft);
   const hasArmRight = Boolean(asset.armRightPath && asset.shoulderRight && asset.elbowRight);
-  const walkRig = isLocomotion ? asset.walkRig : undefined;
+  const effectiveView =
+    resolvedView !== 'auto'
+      ? resolvedView
+      : isLocomotion
+        ? 'side'
+        : actor.view && actor.view !== 'auto'
+          ? actor.view
+          : 'front';
+  const walkFrames = effectiveView === 'side' ? asset.poseLibrary?.walkFrames : undefined;
+  const backOtsMarkup = effectiveView === 'back' ? asset.poseLibrary?.backOtsMarkup : undefined;
+  const useWalkFrames = Boolean(walkFrames && walkFrames.length > 0);
+  const useBackOts = Boolean(backOtsMarkup);
 
   const renderFkLeg = (side: 'left' | 'right', isFront: boolean) => {
     const isLeft = side === 'left';
@@ -415,117 +500,67 @@ export const CharacterRig: React.FC<{
     );
   };
 
-  const renderWalkRig = () => {
-    if (!walkRig) return null;
-    const [, , wvw, wvh] = walkRig.viewBox;
-    const ww = wvw * actor.scale;
-    const wh = wvh * actor.scale;
-    const hipPx = walkRig.hipPivot;
-    const shPx = walkRig.shoulderPivot;
-
-    const renderWalkLimb = (
-      upper: { path: string; backingPath: string; pivot: [number, number] },
-      lower: { path: string; backingPath: string; pivot: [number, number] },
-      upperDeg: number,
-      lowerDeg: number,
-      fill: string,
-    ) => (
-      <g
-        style={{
-          transformOrigin: `${upper.pivot[0]}px ${upper.pivot[1]}px`,
-          transform: `rotate(${upperDeg}deg)`,
-        }}
-      >
-        <path d={upper.backingPath} fill={fill} />
-        <g fill={ink} fillRule="evenodd">
-          <path d={upper.path} />
-        </g>
-        <g
-          style={{
-            transformOrigin: `${lower.pivot[0]}px ${lower.pivot[1]}px`,
-            transform: `rotate(${lowerDeg}deg)`,
-          }}
-        >
-          <path d={lower.backingPath} fill={fill} />
-          <g fill={ink} fillRule="evenodd">
-            <path d={lower.path} />
-          </g>
-        </g>
-      </g>
-    );
+  const renderWalkFrames = () => {
+    if (!walkFrames || walkFrames.length === 0) return null;
+    const frameIdx = Math.floor(cycleT * walkFrames.length) % walkFrames.length;
+    const wf = walkFrames[frameIdx] ?? walkFrames[0];
+    const mouthPt = wf.mouthAnchor;
+    const eyePt = wf.eyeAnchor;
 
     return (
       <svg
-        viewBox={`${walkRig.viewBox[0]} ${walkRig.viewBox[1]} ${wvw} ${wvh}`}
-        width={ww}
-        height={wh}
+        viewBox={`${asset.viewBox[0]} ${asset.viewBox[1]} ${vw} ${vh}`}
+        width={w}
+        height={h}
         overflow="visible"
       >
-        {/* Rear Arm (opposite to front leg) */}
-        {renderWalkLimb(
-          walkRig.upperArmBack,
-          walkRig.forearmBack,
-          upperArmRightDeg,
-          forearmRightDeg,
-          rearFill,
+        <g dangerouslySetInnerHTML={{ __html: wf.markup }} />
+        {/* Side-profile blink lid */}
+        {isBlinking && eyePt && !asset.hasSunglasses && (
+          <line
+            x1={eyePt[0] - 6}
+            y1={eyePt[1]}
+            x2={eyePt[0] + 6}
+            y2={eyePt[1]}
+            stroke={ink}
+            strokeWidth={3.5}
+            strokeLinecap="round"
+          />
         )}
-
-        {/* Rear Leg */}
-        {renderWalkLimb(
-          walkRig.thighBack,
-          walkRig.shinBack,
-          thighRightDeg,
-          shinRightDeg,
-          rearFill,
+        {/* Side-profile lip-sync mouth */}
+        {mouthPt && (
+          isActivelySpeaking || mouthOpenAmount > 0.06 ? (
+            <ellipse
+              cx={mouthPt[0]}
+              cy={mouthPt[1]}
+              rx={5.5 + mouthOpenAmount * 3.5}
+              ry={2.0 + mouthOpenAmount * 6.5}
+              fill={ink}
+            />
+          ) : (
+            <path
+              d={`M ${mouthPt[0] - 7} ${mouthPt[1]} Q ${mouthPt[0]} ${mouthPt[1] + 2} ${mouthPt[0] + 5} ${mouthPt[1]}`}
+              stroke={ink}
+              strokeWidth={2.8}
+              strokeLinecap="round"
+              fill="none"
+            />
+          )
         )}
+      </svg>
+    );
+  };
 
-        {/* Seamless Hip Cap */}
-        <circle cx={hipPx[0]} cy={hipPx[1]} r={26} fill={rearFill} />
-
-        {/* Torso (pivots gently at waist) */}
-        <g
-          style={{
-            transformOrigin: `${walkRig.waistPivot[0]}px ${walkRig.waistPivot[1]}px`,
-            transform: `rotate(${tiltDeg * 0.25}deg)`,
-          }}
-        >
-          <path d={walkRig.torso.backingPath} fill={frontFill} />
-          <g fill={ink} fillRule="evenodd">
-            <path d={walkRig.torso.path} />
-          </g>
-
-          {/* Head (independent counter-rotation at neckPivot — never swings torso!) */}
-          <g
-            style={{
-              transformOrigin: `${walkRig.neckPivot[0]}px ${walkRig.neckPivot[1]}px`,
-              transform: `rotate(${headCounterDeg}deg)`,
-            }}
-          >
-            <path d={walkRig.head.backingPath} fill={frontFill} />
-            <g fill={ink} fillRule="evenodd">
-              <path d={walkRig.head.path} />
-            </g>
-          </g>
-        </g>
-
-        {/* Front Leg */}
-        {renderWalkLimb(
-          walkRig.thighFront,
-          walkRig.shinFront,
-          thighLeftDeg,
-          shinLeftDeg,
-          frontFill,
-        )}
-
-        {/* Front Arm (with shoulder cap) */}
-        <circle cx={shPx[0]} cy={shPx[1]} r={16} fill={frontFill} />
-        {renderWalkLimb(
-          walkRig.upperArmFront,
-          walkRig.forearmFront,
-          upperArmLeftDeg,
-          forearmLeftDeg,
-          frontFill,
-        )}
+  const renderBackOts = () => {
+    if (!backOtsMarkup) return null;
+    return (
+      <svg
+        viewBox={`${asset.viewBox[0]} ${asset.viewBox[1]} ${vw} ${vh}`}
+        width={w}
+        height={h}
+        overflow="visible"
+      >
+        <g dangerouslySetInnerHTML={{ __html: backOtsMarkup }} />
       </svg>
     );
   };
@@ -536,7 +571,7 @@ export const CharacterRig: React.FC<{
         x={posX}
         y={posY}
         rx={w * 0.35}
-        ry={10 * actor.scale}
+        ry={10 * effectiveScale}
         scale={shadowPulse}
         opacity={0.16}
       />
@@ -544,16 +579,18 @@ export const CharacterRig: React.FC<{
         style={{
           position: 'absolute',
           left: posX - w / 2,
-          top: posY - h + bobY,
+          top: posY - h + (useWalkFrames ? 0 : bobY),
           width: w,
           height: h,
           transformOrigin: '50% 96%',
-          transform: `scaleX(${flipX * scaleX}) scaleY(${scaleY}) rotate(${walkRig ? tiltDeg * 0.5 : tiltDeg}deg)`,
+          transform: `scaleX(${flipX * scaleX}) scaleY(${scaleY}) rotate(${useWalkFrames || useBackOts ? tiltDeg * 0.2 : tiltDeg}deg)`,
           pointerEvents: 'none',
         }}
       >
-        {walkRig ? (
-          renderWalkRig()
+        {useWalkFrames ? (
+          renderWalkFrames()
+        ) : useBackOts ? (
+          renderBackOts()
         ) : (
           <svg
             viewBox={`${asset.viewBox[0]} ${asset.viewBox[1]} ${vw} ${vh}`}

@@ -23,6 +23,8 @@ export interface WalkRigData {
   elbowY: number;
   neckPivot: [number, number];
   waistPivot: [number, number];
+  eyeAnchor?: [number, number];
+  mouthAnchor?: [number, number];
   torso: WalkRigLimb;
   head: WalkRigLimb;
   thighFront: WalkRigLimb;
@@ -33,6 +35,26 @@ export interface WalkRigData {
   forearmFront: WalkRigLimb;
   upperArmBack: WalkRigLimb;
   forearmBack: WalkRigLimb;
+}
+
+export interface BackRigData {
+  viewBox: [number, number, number, number];
+  torso: WalkRigLimb;
+  head: WalkRigLimb;
+  shoulderLeft: [number, number];
+  shoulderRight: [number, number];
+}
+
+export interface PoseLibraryWalkFrame {
+  index: number;
+  markup: string;
+  mouthAnchor?: [number, number];
+  eyeAnchor?: [number, number];
+}
+
+export interface PoseLibraryData {
+  backOtsMarkup: string;
+  walkFrames: PoseLibraryWalkFrame[];
 }
 
 export interface CharacterAsset {
@@ -64,6 +86,8 @@ export interface CharacterAsset {
   legRightPivot: [number, number];
   hasSunglasses: boolean;
   walkRig?: WalkRigData;
+  backRig?: BackRigData;
+  poseLibrary?: PoseLibraryData;
 }
 
 export interface VehicleAsset {
@@ -86,6 +110,7 @@ export interface SimpleSvgAsset {
   viewBox: [number, number, number, number];
   backingPath: string;
   path: string;
+  svgMarkup?: string;
 }
 
 export interface SunAsset {

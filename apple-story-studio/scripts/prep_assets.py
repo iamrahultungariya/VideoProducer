@@ -11,8 +11,10 @@ import os
 import re
 from pathlib import Path
 from PIL import Image, ImageDraw, ImageFilter
+from pose_generator import build_back_ots_svg_markup, build_walk_frames_svg, write_pose_svg_files
 
-SRC_ROOT = Path(r"c:\Users\Rahul\Downloads\complete_handdrawn_master_pack\svg_vector")
+SRC_ROOT = Path(__file__).resolve().parent.parent / "src" / "assets" / "raw"
+ANIMATED_SRC_ROOT = Path(r"D:\do note delete\Downloads\02_all_animated_svg_assets")
 OUT_SVG_DIR = Path(__file__).resolve().parent.parent / "src" / "assets" / "processed"
 OUT_JSON = Path(__file__).resolve().parent.parent / "src" / "registry" / "generatedCatalog.json"
 OUT_TS = Path(__file__).resolve().parent.parent / "src" / "registry" / "generatedIds.ts"
@@ -223,6 +225,10 @@ CHARACTER_RIGS = {
             ((102.0, 588.0), (288.0, 588.0)),
         ],
         "hasSunglasses": False,
+        "hasGlasses": False,
+        "hasBeard": False,
+        "hairStyle": "short_parted",
+        "collarStyle": "turtleneck",
         "neckY": 238,
         "waistY": 620,
         "hipY": 620,
@@ -239,6 +245,10 @@ CHARACTER_RIGS = {
         "shoulderLeft": [82.0, 310.0],
         "shoulderRight": [255.0, 275.0],
         "hasSunglasses": False,
+        "hasGlasses": False,
+        "hasBeard": False,
+        "hairStyle": "long_wavy",
+        "collarStyle": "crew",
         "neckY": 245,
         "waistY": 610,
         "hipY": 625,
@@ -251,6 +261,10 @@ CHARACTER_RIGS = {
         "eyes": [22, 23],
         "mouth": [19],
         "hasSunglasses": False,
+        "hasGlasses": True,
+        "hasBeard": False,
+        "hairStyle": "cap",
+        "collarStyle": "jacket",
         "neckY": 238,
         "waistY": 620,
         "hipY": 650,
@@ -267,6 +281,10 @@ CHARACTER_RIGS = {
         "shoulderLeft": [96.0, 320.0],
         "shoulderRight": [295.0, 320.0],
         "hasSunglasses": False,
+        "hasGlasses": False,
+        "hasBeard": False,
+        "hairStyle": "bob_tie",
+        "collarStyle": "choker",
         "neckY": 250,
         "waistY": 615,
         "hipY": 630,
@@ -283,6 +301,10 @@ CHARACTER_RIGS = {
         "shoulderLeft": [92.0, 360.0],
         "shoulderRight": [245.0, 290.0],
         "hasSunglasses": False,
+        "hasGlasses": True,
+        "hasBeard": False,
+        "hairStyle": "turtleneck_crop",
+        "collarStyle": "turtleneck",
         "neckY": 225,
         "waistY": 595,
         "hipY": 610,
@@ -299,6 +321,10 @@ CHARACTER_RIGS = {
         "shoulderLeft": [88.0, 398.0],
         "shoulderRight": [285.0, 384.0],
         "hasSunglasses": False,
+        "hasGlasses": True,
+        "hasBeard": True,
+        "hairStyle": "bearded_short",
+        "collarStyle": "jacket",
         "neckY": 245,
         "waistY": 620,
         "hipY": 620,
@@ -315,6 +341,10 @@ CHARACTER_RIGS = {
         "shoulderLeft": [98.0, 335.0],
         "shoulderRight": [250.0, 335.0],
         "hasSunglasses": False,
+        "hasGlasses": False,
+        "hasBeard": False,
+        "hairStyle": "bob_side",
+        "collarStyle": "crew",
         "neckY": 242,
         "waistY": 605,
         "hipY": 620,
@@ -331,6 +361,10 @@ CHARACTER_RIGS = {
         "shoulderLeft": [72.0, 350.0],
         "shoulderRight": [285.0, 350.0],
         "hasSunglasses": True,
+        "hasGlasses": False,
+        "hasBeard": False,
+        "hairStyle": "curly_afro",
+        "collarStyle": "jacket",
         "neckY": 245,
         "waistY": 615,
         "hipY": 630,
@@ -400,8 +434,109 @@ def _oval_evenodd(cx: float, cy: float, rx: float, ry: float, sw: float = 5.0):
     return backing, f"{outer} {inner}"
 
 
+def _build_side_hair_and_features(cx: float, head_cy: float, cfg: dict, name: str):
+    """Returns (extra_backing, extra_ink) for character-specific side-profile hair, beard, glasses, cap."""
+    hair = cfg.get("hairStyle", "short_parted")
+    hx = cx + 6.0
+    extra_b = []
+    extra_i = []
+
+    if hair == "short_parted":
+        # Swept-back short hair crown + sideburn
+        extra_i.append(
+            f"M {hx - 48:.1f} {head_cy - 12:.1f} "
+            f"C {hx - 56:.1f} {head_cy - 64:.1f} {hx - 10:.1f} {head_cy - 76:.1f} {hx + 34:.1f} {head_cy - 54:.1f} "
+            f"C {hx + 10:.1f} {head_cy - 52:.1f} {hx - 24:.1f} {head_cy - 34:.1f} {hx - 32:.1f} {head_cy + 4:.1f} Z"
+        )
+    elif hair == "long_wavy":
+        # Long wavy hair flowing down behind neck/shoulders
+        extra_b.append(
+            f"M {hx - 52:.1f} {head_cy - 20:.1f} "
+            f"C {hx - 64:.1f} {head_cy - 72:.1f} {hx + 8:.1f} {head_cy - 78:.1f} {hx + 36:.1f} {head_cy - 52:.1f} "
+            f"C {hx - 12:.1f} {head_cy - 44:.1f} {hx - 24:.1f} {head_cy + 16:.1f} {hx - 30:.1f} {head_cy + 118:.1f} "
+            f"C {hx - 58:.1f} {head_cy + 104:.1f} {hx - 62:.1f} {head_cy + 42:.1f} {hx - 52:.1f} {head_cy - 20:.1f} Z"
+        )
+        extra_i.append(extra_b[-1])
+    elif hair == "cap" or "cap" in name:
+        # Baseball cap crown + front visor
+        extra_b.append(
+            f"M {hx - 48:.1f} {head_cy - 24:.1f} "
+            f"Q {hx - 4:.1f} {head_cy - 78:.1f} {hx + 46:.1f} {head_cy - 32:.1f} "
+            f"L {hx + 82:.1f} {head_cy - 24:.1f} L {hx + 36:.1f} {head_cy - 22:.1f} Z"
+        )
+        extra_i.append(extra_b[-1])
+    elif hair == "bob_tie":
+        # Bob cut with small back ponytail/tie
+        extra_i.append(
+            f"M {hx - 50:.1f} {head_cy - 10:.1f} "
+            f"C {hx - 58:.1f} {head_cy - 68:.1f} {hx - 4:.1f} {head_cy - 76:.1f} {hx + 36:.1f} {head_cy - 50:.1f} "
+            f"C {hx - 8:.1f} {head_cy - 46:.1f} {hx - 28:.1f} {head_cy - 18:.1f} {hx - 36:.1f} {head_cy + 26:.1f} Z"
+        )
+        extra_i.append(
+            f"M {hx - 52:.1f} {head_cy + 6:.1f} Q {hx - 76:.1f} {head_cy + 24:.1f} {hx - 62:.1f} {head_cy + 58:.1f} "
+            f"Q {hx - 44:.1f} {head_cy + 36:.1f} {hx - 46:.1f} {head_cy + 12:.1f} Z"
+        )
+    elif hair == "turtleneck_crop":
+        # Clean cropped hair
+        extra_i.append(
+            f"M {hx - 48:.1f} {head_cy - 14:.1f} "
+            f"C {hx - 54:.1f} {head_cy - 66:.1f} {hx + 4:.1f} {head_cy - 74:.1f} {hx + 38:.1f} {head_cy - 46:.1f} "
+            f"C {hx + 4:.1f} {head_cy - 46:.1f} {hx - 28:.1f} {head_cy - 22:.1f} {hx - 34:.1f} {head_cy + 6:.1f} Z"
+        )
+    elif hair == "bearded_short":
+        # Short textured top hair
+        extra_i.append(
+            f"M {hx - 46:.1f} {head_cy - 18:.1f} "
+            f"C {hx - 52:.1f} {head_cy - 66:.1f} {hx + 4:.1f} {head_cy - 76:.1f} {hx + 38:.1f} {head_cy - 52:.1f} "
+            f"C {hx + 6:.1f} {head_cy - 48:.1f} {hx - 24:.1f} {head_cy - 30:.1f} {hx - 32:.1f} {head_cy - 4:.1f} Z"
+        )
+    elif hair == "bob_side":
+        # Classic side-parted bob reaching chin
+        extra_b.append(
+            f"M {hx - 52:.1f} {head_cy - 14:.1f} "
+            f"C {hx - 60:.1f} {head_cy - 70:.1f} {hx + 8:.1f} {head_cy - 76:.1f} {hx + 38:.1f} {head_cy - 48:.1f} "
+            f"C {hx - 10:.1f} {head_cy - 44:.1f} {hx - 26:.1f} {head_cy + 6:.1f} {hx - 24:.1f} {head_cy + 54:.1f} "
+            f"L {hx - 50:.1f} {head_cy + 46:.1f} Z"
+        )
+        extra_i.append(extra_b[-1])
+    elif hair == "curly_afro":
+        # Voluminous curly crown
+        extra_b.append(
+            f"M {hx - 54:.1f} {head_cy + 14:.1f} "
+            f"C {hx - 78:.1f} {head_cy - 36:.1f} {hx - 56:.1f} {head_cy - 86:.1f} {hx - 4:.1f} {head_cy - 84:.1f} "
+            f"C {hx + 34:.1f} {head_cy - 82:.1f} {hx + 52:.1f} {head_cy - 52:.1f} {hx + 32:.1f} {head_cy - 38:.1f} "
+            f"C {hx + 4:.1f} {head_cy - 46:.1f} {hx - 28:.1f} {head_cy - 22:.1f} {hx - 36:.1f} {head_cy + 18:.1f} Z"
+        )
+        extra_i.append(extra_b[-1])
+
+    if cfg.get("hasBeard"):
+        extra_i.append(
+            f"M {hx + 10:.1f} {head_cy + 20:.1f} "
+            f"Q {hx + 48:.1f} {head_cy + 22:.1f} {hx + 42:.1f} {head_cy + 58:.1f} "
+            f"Q {hx + 16:.1f} {head_cy + 68:.1f} {hx - 12:.1f} {head_cy + 48:.1f} "
+            f"Q {hx - 4:.1f} {head_cy + 30:.1f} {hx + 10:.1f} {head_cy + 20:.1f} Z"
+        )
+
+    eye_x = cx + 36.0
+    eye_y = head_cy - 6.0
+    if cfg.get("hasSunglasses"):
+        extra_i.append(
+            f"M {cx + 2:.1f} {eye_y - 4:.1f} L {cx + 20:.1f} {eye_y - 8:.1f} "
+            f"L {cx + 58:.1f} {eye_y - 8:.1f} L {cx + 54:.1f} {eye_y + 10:.1f} "
+            f"L {cx + 20:.1f} {eye_y + 10:.1f} L {cx + 18:.1f} {eye_y} Z"
+        )
+    elif cfg.get("hasGlasses"):
+        extra_i.append(
+            f"M {cx + 2:.1f} {eye_y - 2:.1f} L {cx + 24:.1f} {eye_y - 2:.1f} "
+            f"M {cx + 24:.1f} {eye_y - 10:.1f} L {cx + 54:.1f} {eye_y - 10:.1f} "
+            f"L {cx + 54:.1f} {eye_y + 9:.1f} L {cx + 24:.1f} {eye_y + 9:.1f} Z"
+        )
+
+    return " ".join(extra_b), " ".join(extra_i)
+
+
 def build_side_walk_rig(vb, cfg, name: str):
-    """Builds a side-profile articulated 2-bone FK walk/run rig matching character proportions."""
+    """Builds a character-accurate side-profile articulated 2-bone FK walk/run rig."""
     vw, vh = float(vb[2]), float(vb[3])
     cx = round(vw * 0.5, 1)
     neck_y = float(cfg["neckY"])
@@ -420,31 +555,42 @@ def build_side_walk_rig(vb, cfg, name: str):
     knee_p = [cx, knee_y]
     elbow_p = [cx - 4.0, elbow_y]
 
-    # Torso (side-profile capsule from shoulder to hip)
+    # Torso (side-profile capsule + collar/outfit detail)
     torso_b, torso_i = _capsule_evenodd(cx - 2.0, neck_y + 18.0, cx, hip_y + 10.0, 44.0, 40.0, 5.5)
+    collar = cfg.get("collarStyle", "crew")
+    if collar == "turtleneck":
+        col_b, col_i = _capsule_evenodd(cx, neck_y - 10.0, cx, neck_y + 24.0, 22.0, 26.0, 5.0)
+        torso_b = f"{torso_b} {col_b}"
+        torso_i = f"{torso_i} {col_i}"
+    elif collar == "choker":
+        torso_i += f" M {cx - 20:.1f} {neck_y + 4:.1f} L {cx + 22:.1f} {neck_y + 4:.1f} L {cx + 22:.1f} {neck_y + 11:.1f} L {cx - 20:.1f} {neck_y + 11:.1f} Z"
 
-    # Head (side-profile oval + facing eye/nose/glasses detail)
+    # Head (side-profile oval + eye + character hair/beard/glasses/cap)
     head_cy = round(neck_y - 78.0, 1)
     head_b, head_i = _oval_evenodd(cx + 6.0, head_cy, 54.0, 66.0, 5.5)
-    # Add side-profile eye + mouth line
-    eye_x = cx + 36.0
-    eye_y = head_cy - 6.0
-    head_i += f" M {eye_x - 4:.1f} {eye_y:.1f} A 4.5 5.5 0 1 1 {eye_x + 4:.1f} {eye_y:.1f} A 4.5 5.5 0 1 1 {eye_x - 4:.1f} {eye_y:.1f} Z"
-    if cfg.get("hasSunglasses"):
-        head_i += f" M {cx + 12:.1f} {eye_y - 10:.1f} L {cx + 58:.1f} {eye_y - 10:.1f} L {cx + 54:.1f} {eye_y + 10:.1f} L {cx + 16:.1f} {eye_y + 10:.1f} Z"
-    if "cap" in name:
-        head_i += f" M {cx - 38:.1f} {head_cy - 36:.1f} Q {cx + 10:.1f} {head_cy - 68:.1f} {cx + 76:.1f} {head_cy - 32:.1f} L {cx + 42:.1f} {head_cy - 28:.1f} Z"
+    eye_x = round(cx + 36.0, 1)
+    eye_y = round(head_cy - 6.0, 1)
+    mouth_x = round(cx + 42.0, 1)
+    mouth_y = round(head_cy + 28.0, 1)
+    if not cfg.get("hasSunglasses"):
+        head_i += f" M {eye_x - 4:.1f} {eye_y:.1f} A 4.5 5.5 0 1 1 {eye_x + 4:.1f} {eye_y:.1f} A 4.5 5.5 0 1 1 {eye_x - 4:.1f} {eye_y:.1f} Z"
 
-    # Thighs & Shins + Side-Profile Shoes
-    thigh_b, thigh_i = _capsule_evenodd(cx, hip_y, cx, knee_y, 32.0, 24.0, 5.5)
-    shin_leg_b, shin_leg_i = _capsule_evenodd(cx, knee_y, cx, ankle_y, 23.0, 16.0, 5.5)
+    feat_b, feat_i = _build_side_hair_and_features(cx, head_cy, cfg, name)
+    if feat_b:
+        head_b = f"{head_b} {feat_b}"
+    if feat_i:
+        head_i = f"{head_i} {feat_i}"
+
+    # Thighs & Shins + Side-Profile Shoes (overlapping joint radii prevent V-gaps)
+    thigh_b, thigh_i = _capsule_evenodd(cx, hip_y, cx, knee_y, 33.0, 25.0, 5.5)
+    shin_leg_b, shin_leg_i = _capsule_evenodd(cx, knee_y, cx, ankle_y, 24.5, 16.5, 5.5)
     shoe_b, shoe_i = _capsule_evenodd(cx - 8.0, ankle_y + 12.0, cx + 44.0, ankle_y + 16.0, 17.0, 13.0, 5.0)
     shin_b = f"{shin_leg_b} {shoe_b}"
     shin_i = f"{shin_leg_i} {shoe_i}"
 
     # Upper Arms & Forearms + Hands
-    uarm_b, uarm_i = _capsule_evenodd(sh_p[0], sh_y, elbow_p[0], elbow_y, 20.0, 15.0, 5.0)
-    farm_b, farm_i = _capsule_evenodd(elbow_p[0], elbow_y, elbow_p[0] + 6.0, wrist_y, 14.5, 11.5, 5.0)
+    uarm_b, uarm_i = _capsule_evenodd(sh_p[0], sh_y, elbow_p[0], elbow_y, 20.5, 15.5, 5.0)
+    farm_b, farm_i = _capsule_evenodd(elbow_p[0], elbow_y, elbow_p[0] + 6.0, wrist_y, 15.0, 11.5, 5.0)
     hand_b, hand_i = _oval_evenodd(elbow_p[0] + 8.0, wrist_y + 12.0, 13.0, 16.0, 4.5)
     forearm_b = f"{farm_b} {hand_b}"
     forearm_i = f"{farm_i} {hand_i}"
@@ -457,6 +603,8 @@ def build_side_walk_rig(vb, cfg, name: str):
         "elbowY": elbow_y,
         "neckPivot": neck_p,
         "waistPivot": waist_p,
+        "eyeAnchor": [eye_x, eye_y],
+        "mouthAnchor": [mouth_x, mouth_y],
         "torso": {"path": torso_i, "backingPath": torso_b, "pivot": waist_p},
         "head": {"path": head_i, "backingPath": head_b, "pivot": neck_p},
         "thighFront": {"path": thigh_i, "backingPath": thigh_b, "pivot": hip_p},
@@ -470,6 +618,77 @@ def build_side_walk_rig(vb, cfg, name: str):
     }
 
 
+def build_back_view_rig(vb, cfg, name: str):
+    """Builds a back-facing torso + head rig for Over-The-Shoulder (OTS) foreground listeners."""
+    vw, vh = float(vb[2]), float(vb[3])
+    cx = round(vw * 0.5, 1)
+    neck_y = float(cfg["neckY"])
+    waist_y = float(cfg["waistY"])
+    hip_y = float(cfg["hipY"])
+    sh_y = round(neck_y + 42.0, 1)
+    head_cy = round(neck_y - 78.0, 1)
+    hair = cfg.get("hairStyle", "short_parted")
+
+    # Broad back-view shoulders/torso capsule
+    torso_b, torso_i = _capsule_evenodd(cx, neck_y + 18.0, cx, hip_y + 30.0, 76.0, 62.0, 5.5)
+    if cfg.get("collarStyle") == "turtleneck":
+        col_b, col_i = _capsule_evenodd(cx, neck_y - 8.0, cx, neck_y + 24.0, 26.0, 30.0, 5.0)
+        torso_b = f"{torso_b} {col_b}"
+        torso_i = f"{torso_i} {col_i}"
+
+    # Back of head + hair silhouette
+    head_b, head_i = _oval_evenodd(cx, head_cy, 58.0, 66.0, 5.5)
+    if hair == "long_wavy":
+        hb = (
+            f"M {cx - 60:.1f} {head_cy - 18:.1f} "
+            f"C {cx - 66:.1f} {head_cy - 76:.1f} {cx + 66:.1f} {head_cy - 76:.1f} {cx + 60:.1f} {head_cy - 18:.1f} "
+            f"L {cx + 66:.1f} {head_cy + 125:.1f} Q {cx:.1f} {head_cy + 142:.1f} {cx - 66:.1f} {head_cy + 125:.1f} Z"
+        )
+        head_b = f"{head_b} {hb}"
+        head_i = f"{head_i} {hb}"
+    elif hair == "curly_afro":
+        hb = (
+            f"M {cx - 68:.1f} {head_cy + 16:.1f} "
+            f"C {cx - 84:.1f} {head_cy - 44:.1f} {cx - 46:.1f} {head_cy - 92:.1f} {cx:.1f} {head_cy - 90:.1f} "
+            f"C {cx + 46:.1f} {head_cy - 92:.1f} {cx + 84:.1f} {head_cy - 44:.1f} {cx + 68:.1f} {head_cy + 16:.1f} Z"
+        )
+        head_b = f"{head_b} {hb}"
+        head_i = f"{head_i} {hb}"
+    elif hair == "cap" or "cap" in name:
+        hb = (
+            f"M {cx - 58:.1f} {head_cy - 14:.1f} "
+            f"Q {cx:.1f} {head_cy - 82:.1f} {cx + 58:.1f} {head_cy - 14:.1f} Z"
+        )
+        head_b = f"{head_b} {hb}"
+        head_i = f"{head_i} {hb}"
+        # Cap strap cutout detail
+        head_i += f" M {cx - 22:.1f} {head_cy - 2:.1f} L {cx + 22:.1f} {head_cy - 2:.1f} L {cx + 22:.1f} {head_cy + 8:.1f} L {cx - 22:.1f} {head_cy + 8:.1f} Z"
+    elif hair in ("bob_tie", "bob_side"):
+        hb = (
+            f"M {cx - 60:.1f} {head_cy - 16:.1f} "
+            f"C {cx - 64:.1f} {head_cy - 74:.1f} {cx + 64:.1f} {head_cy - 74:.1f} {cx + 60:.1f} {head_cy - 16:.1f} "
+            f"L {cx + 56:.1f} {head_cy + 58:.1f} Q {cx:.1f} {head_cy + 68:.1f} {cx - 56:.1f} {head_cy + 58:.1f} Z"
+        )
+        head_b = f"{head_b} {hb}"
+        head_i = f"{head_i} {hb}"
+    else:
+        # Short back-of-head hair crown
+        hb = (
+            f"M {cx - 56:.1f} {head_cy + 12:.1f} "
+            f"C {cx - 60:.1f} {head_cy - 68:.1f} {cx + 60:.1f} {head_cy - 68:.1f} {cx + 56:.1f} {head_cy + 12:.1f} "
+            f"Q {cx:.1f} {head_cy + 26:.1f} {cx - 56:.1f} {head_cy + 12:.1f} Z"
+        )
+        head_i = f"{head_i} {hb}"
+
+    return {
+        "viewBox": [0.0, 0.0, vw, vh],
+        "torso": {"path": torso_i, "backingPath": torso_b, "pivot": [cx, waist_y]},
+        "head": {"path": head_i, "backingPath": head_b, "pivot": [cx, neck_y]},
+        "shoulderLeft": [round(cx - 72.0, 1), sh_y],
+        "shoulderRight": [round(cx + 72.0, 1), sh_y],
+    }
+
+
 def process_characters(catalog):
     char_dir = SRC_ROOT / "characters"
     for name, cfg in CHARACTER_RIGS.items():
@@ -477,15 +696,14 @@ def process_characters(catalog):
         vb, title, subs = parse_svg(path)
         eye_idxs = set(cfg["eyes"])
         mouth_idxs = set(cfg["mouth"])
-        arm_l_idxs = set(cfg.get("armLeft", []))
-        arm_r_idxs = set(cfg.get("armRight", []))
-        excluded = eye_idxs | mouth_idxs | arm_l_idxs | arm_r_idxs
+        # Keep arms intact inside body_subs so front-view limbs never turn black or disappear!
+        excluded = eye_idxs | mouth_idxs
 
         body_subs = [s for i, s in enumerate(subs) if i not in excluded]
         eye_subs = [subs[i] for i in cfg["eyes"] if i < len(subs)]
         mouth_subs = [subs[i] for i in cfg["mouth"] if i < len(subs)]
-        arm_l_subs = [subs[i] for i in cfg.get("armLeft", []) if i < len(subs)]
-        arm_r_subs = [subs[i] for i in cfg.get("armRight", []) if i < len(subs)]
+        arm_l_subs = []
+        arm_r_subs = []
 
         # Compute face coordinates
         if len(eye_subs) == 2:
@@ -547,6 +765,10 @@ def process_characters(catalog):
         )
         write_svg_file(f"characters/{name}.svg", vb, title, inner)
 
+        back_ots_markup = build_back_ots_svg_markup(vb, cfg, name)
+        walk_frames = build_walk_frames_svg(vb, cfg, name)
+        write_pose_svg_files(OUT_SVG_DIR, name, vb, title, back_ots_markup, walk_frames)
+
         catalog["characters"][name] = {
             "id": name,
             "label": cfg["label"],
@@ -576,6 +798,11 @@ def process_characters(catalog):
             "legRightPivot": [cfg["legRightX"], cfg["hipY"]],
             "hasSunglasses": cfg["hasSunglasses"],
             "walkRig": build_side_walk_rig(vb, cfg, name),
+            "backRig": build_back_view_rig(vb, cfg, name),
+            "poseLibrary": {
+                "backOtsMarkup": back_ots_markup,
+                "walkFrames": walk_frames,
+            },
         }
 
 
@@ -614,23 +841,27 @@ def process_vehicles(catalog):
         "wheelRadius": 61.0,
     }
 
-    # 2. Bicycle: split inner wheel spokes inside rear (195, 385) and front (703, 382)
+    # 2. Bicycle: use raw SVG (clean evenodd front & rear wheel rings) and split rear/front wheels cleanly
     bike_path = SRC_ROOT / "vehicles" / "vehicle_02_bicycle.svg"
     vb, title, subs = parse_svg(bike_path)
     rear, front, chassis = [], [], []
-    for i, s in enumerate(subs):
-        x1, y1, x2, y2 = subpath_bbox(s)
-        cx, cy = (x1 + x2) / 2, (y1 + y2) / 2
-        w, h = x2 - x1, y2 - y1
-        # Exclude main outer frame subpaths #39 and #47
-        if i in (39, 47):
+    anim_bike_path = ANIMATED_SRC_ROOT / "vehicles" / "vehicle_02_bicycle.svg"
+    if anim_bike_path.exists():
+        atxt = anim_bike_path.read_text(encoding="utf-8")
+        m_rear = re.search(r'<g id="wheel-rear"[^>]*>\s*<path d="([^"]+)"', atxt)
+        if m_rear:
+            rear = [m_rear.group(1)]
+    # Keep front wheel + frame together from raw SVG so evenodd outer+inner tire ring never turns solid black
+    if rear:
+        for s in subs:
+            x1, y1, x2, y2 = subpath_bbox(s)
+            cx, cy = (x1 + x2) / 2, (y1 + y2) / 2
+            w, h = x2 - x1, y2 - y1
+            if w < 295 and h < 295 and math.hypot(cx - 202.0, cy - 385.0) < 130 and y1 > 190:
+                continue
             chassis.append(s)
-        elif w < 295 and h < 280 and math.hypot(cx - 202.0, cy - 385.0) < 125 and y1 > 200:
-            rear.append(s)
-        elif w < 295 and h < 280 and math.hypot(cx - 703.0, cy - 382.0) < 125 and y1 > 220:
-            front.append(s)
-        else:
-            chassis.append(s)
+    else:
+        chassis = subs
 
     backing_d = build_backing_path(subs, vb, fill_holes=False)
     inner = (
@@ -857,7 +1088,66 @@ def process_static_props(catalog):
             }
 
 
+def process_markup_props(catalog):
+    """Process multi-tag hand-drawn SVGs (with <style> + multiple primitives) into catalog['world']."""
+    markup_groups = {
+        "street_props": ["street_01_traffic_light", "street_04_crosswalk"],
+        "nature": ["creature_02_sitting_cat", "creature_01_flying_birds"],
+        "hand_props": ["hand_prop_smartphone"],
+        "indoor": ["indoor_08_wall_clock"],
+    }
+    for cat, names in markup_groups.items():
+        for name in names:
+            path = SRC_ROOT / cat / f"{name}.svg"
+            if not path.exists():
+                continue
+            txt = path.read_text(encoding="utf-8")
+            vb_m = re.search(r'viewBox="([^"]+)"', txt)
+            vb = [float(x) for x in vb_m.group(1).split()] if vb_m else [0.0, 0.0, 200.0, 200.0]
+            title_m = re.search(r"<title[^>]*>([^<]+)</title>", txt)
+            title = title_m.group(1).strip() if title_m else name
+            svg_m = re.search(r"<svg[^>]*>(.*)</svg>", txt, flags=re.DOTALL)
+            inner = svg_m.group(1) if svg_m else ""
+            inner = re.sub(r"<title[^>]*>.*?</title>", "", inner, flags=re.DOTALL)
+            inner = re.sub(r"<desc[^>]*>.*?</desc>", "", inner, flags=re.DOTALL)
+            # Scope style classes in a single pass to avoid prefixing collisions (e.g. .ink vs .ink-rear)
+            cls_set = {"ink-rear", "ink-line", "ink-thin", "ink-solid", "ink", "wing-a", "wing-b", "wing-c"}
+            inner = re.sub(
+                r"\.(ink-rear|ink-line|ink-thin|ink-solid|ink|wing-a|wing-b|wing-c)(?![-\w])",
+                lambda m: f".{name}-{m.group(1)}",
+                inner,
+            )
+            inner = re.sub(
+                r'class="([^"]+)"',
+                lambda m: 'class="' + " ".join(f"{name}-{t}" if t in cls_set else t for t in m.group(1).split()) + '"',
+                inner,
+            )
+            inner = inner.strip()
+            write_svg_file(f"{cat}/{name}.svg", vb, title, inner)
+            catalog["world"][name] = {
+                "id": name,
+                "category": cat,
+                "label": title,
+                "viewBox": vb,
+                "backingPath": "",
+                "path": "",
+                "svgMarkup": inner,
+            }
+
+
 def main():
+    if not SRC_ROOT.exists() and OUT_JSON.exists():
+        catalog = json.loads(OUT_JSON.read_text(encoding="utf-8"))
+        for name, cfg in CHARACTER_RIGS.items():
+            entry = catalog.get("characters", {}).get(name)
+            if entry:
+                vb = entry["viewBox"]
+                entry["walkRig"] = build_side_walk_rig(vb, cfg, name)
+                entry["backRig"] = build_back_view_rig(vb, cfg, name)
+        OUT_JSON.write_text(json.dumps(catalog), encoding="utf-8")
+        print("SRC_ROOT absent; updated walkRig + backRig for", len(CHARACTER_RIGS), "characters in", OUT_JSON)
+        return
+
     catalog = {
         "characters": {},
         "vehicles": {},
@@ -869,6 +1159,7 @@ def main():
     process_vehicles(catalog)
     process_sheets_and_dog(catalog)
     process_static_props(catalog)
+    process_markup_props(catalog)
 
     OUT_JSON.parent.mkdir(parents=True, exist_ok=True)
     OUT_JSON.write_text(json.dumps(catalog), encoding="utf-8")

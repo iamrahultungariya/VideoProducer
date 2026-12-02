@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="480" height="320" viewBox="0 0 480 320" role="img" aria-labelledby="asset-title asset-desc">
+  <title id="asset-title">Street Prop - Bus Stop Shelter</title>
+  <desc id="asset-desc">Minimalist hand-drawn city bus stop shelter with glass panel, bench, and bus sign.</desc>
+  <style>
+    .ink { fill: #FFFFFF; stroke: #111111; stroke-width: 3.2; stroke-linecap: round; stroke-linejoin: round; }
+    .ink-rear { fill: #F2F2F5; stroke: #111111; stroke-width: 3.0; stroke-linecap: round; stroke-linejoin: round; }
+    .ink-line { fill: none; stroke: #111111; stroke-width: 3.0; stroke-linecap: round; stroke-linejoin: round; }
+    .ink-thin { fill: none; stroke: #111111; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
+    .ink-solid { fill: #111111; stroke: #111111; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
+    
+
+  </style>
+  <g id="part-shelter">
+    <path class="ink" d="M36 66 L360 54 L364 74 L34 82 Z" />
+    <rect x="64" y="80" width="12" height="214" class="ink" />
+    <rect x="326" y="74" width="12" height="220" class="ink" />
+    <!-- Back glass panel -->
+    <rect x="76" y="88" width="250" height="162" class="ink-rear" />
+    <path class="ink-thin" d="M112 118 L142 98 M124 128 L156 106 M250 144 L286 116" />
+    <!-- Route timetable box -->
+    <rect x="94" y="120" width="54" height="70" rx="4" class="ink" />
+    <path class="ink-thin" d="M104 136 L138 136 M104 148 L134 148 M104 160 L130 160 M104 172 L126 172" />
+    <!-- Bench -->
+    <rect x="164" y="218" width="144" height="14" rx="3" class="ink" />
+    <path class="ink-line" d="M180 232 L180 292 M292 232 L292 292" />
+  </g>
+  <g id="part-bus-sign">
+    <rect x="410" y="96" width="10" height="198" class="ink" />
+    <rect x="386" y="54" width="58" height="44" rx="8" class="ink" />
+    <rect x="398" y="64" width="34" height="18" rx="3" class="ink-rear" />
+    <circle cx="404" cy="87" r="3" fill="#111111" />
+    <circle cx="426" cy="87" r="3" fill="#111111" />
+  </g>
+  <line x1="20" y1="294" x2="460" y2="294" class="ink-line" />
+</svg>

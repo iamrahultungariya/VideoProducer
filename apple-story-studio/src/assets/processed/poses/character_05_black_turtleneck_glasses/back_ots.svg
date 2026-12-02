@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="333" height="1084" viewBox="0.0 0.0 333 1084">
+  <title>Character 5 - Black Turtleneck &amp; Glasses - Back OTS</title>
+  <g id="pose-back-ots">
+
+    <!-- Left & Right Legs (Back View) -->
+    <path d="M 94.5 602.0 L 90.5 1020.0 L 148.5 1020.0 L 160.5 652.0 L 172.5 652.0 L 184.5 1020.0 L 242.5 1020.0 L 238.5 602.0 Z"
+          fill="#FFFFFF" stroke="#1D1D1F" stroke-width="4.5" stroke-linejoin="round" />
+    <path d="M 166.5 652.0 L 166.5 630.0" stroke="#1D1D1F" stroke-width="3.2" stroke-linecap="round" />
+    <!-- Shoes (Back View) -->
+    <path d="M 92.5 1020.0 L 86.5 1040.0 Q 118.5 1052.0 152.5 1040.0 L 146.5 1020.0 Z"
+          fill="#EFEFF4" stroke="#1D1D1F" stroke-width="4.2" stroke-linejoin="round" />
+    <path d="M 186.5 1020.0 L 180.5 1040.0 Q 214.5 1052.0 246.5 1040.0 L 240.5 1020.0 Z"
+          fill="#EFEFF4" stroke="#1D1D1F" stroke-width="4.2" stroke-linejoin="round" />
+
+    <!-- Left & Right Arms + Hands (Back View) -->
+    <path d="M 90.5 267.0 C 62.5 302.0, 58.5 422.0, 66.5 630.0
+             L 92.5 630.0 C 94.5 407.0, 94.5 337.0, 96.5 287.0 Z"
+          fill="#FFFFFF" stroke="#1D1D1F" stroke-width="4.5" stroke-linejoin="round" />
+    <ellipse cx="79.5" cy="646.0" rx="14" ry="18" fill="#FFFFFF" stroke="#1D1D1F" stroke-width="4" />
+    <path d="M 242.5 267.0 C 270.5 302.0, 274.5 422.0, 266.5 630.0
+             L 240.5 630.0 C 238.5 407.0, 238.5 337.0, 236.5 287.0 Z"
+          fill="#FFFFFF" stroke="#1D1D1F" stroke-width="4.5" stroke-linejoin="round" />
+    <ellipse cx="253.5" cy="646.0" rx="14" ry="18" fill="#FFFFFF" stroke="#1D1D1F" stroke-width="4" />
+
+    <!-- Torso (Back View) -->
+    <rect x="142.5" y="209.0" width="48" height="36" rx="8" fill="#FFFFFF" stroke="#1D1D1F" stroke-width="4.2" />
+    <path d="M 140.5 237.0
+             C 108.5 241.0, 80.5 265.0, 82.5 293.0
+             L 92.5 614.0
+             Q 166.5 624.0 240.5 614.0
+             L 250.5 293.0
+             C 252.5 265.0, 224.5 241.0, 192.5 237.0 Z"
+          fill="#FFFFFF" stroke="#1D1D1F" stroke-width="4.5" stroke-linejoin="round" />
+    <!-- Subtle Shoulder Blade & Hem Detail -->
+    <path d="M 120.5 295.0 Q 134.5 329.0 128.5 363.0
+             M 212.5 295.0 Q 198.5 329.0 204.5 363.0"
+          fill="none" stroke="#1D1D1F" stroke-width="2.4" stroke-linecap="round" opacity="0.55" />
+    <!-- Head & Hair (Back View) -->
+    <ellipse cx="111.5" cy="153.0" rx="9" ry="15" fill="#FFFFFF" stroke="#1D1D1F" stroke-width="4" /><ellipse cx="221.5" cy="153.0" rx="9" ry="15" fill="#FFFFFF" stroke="#1D1D1F" stroke-width="4" /><ellipse cx="166.5" cy="147.0" rx="54" ry="62" fill="#FFFFFF" stroke="#1D1D1F" stroke-width="4.5" /><path d="M 113.5 161.0 C 108.5 79.0, 224.5 79.0, 219.5 161.0 Q 194.5 175.0 166.5 171.0 Q 138.5 175.0 113.5 161.0 Z" fill="#EFEFF4" stroke="#1D1D1F" stroke-width="4" stroke-linejoin="round" />
+    <path d="M 144.5 103.0 Q 166.5 113.0 188.5 103.0" fill="none" stroke="#1D1D1F" stroke-width="2.6" stroke-linecap="round" />
+  </g>
+</svg>

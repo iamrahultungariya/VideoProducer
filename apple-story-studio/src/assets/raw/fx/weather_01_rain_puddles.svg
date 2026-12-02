@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="440" height="120" viewBox="0 0 440 120" role="img" aria-labelledby="asset-title asset-desc">
+  <title id="asset-title">Weather - Animated Rain Puddles</title>
+  <desc id="asset-desc">Minimalist hand-drawn rain puddles with animated concentric water ripples.</desc>
+  <style>
+    .ink { fill: #FFFFFF; stroke: #111111; stroke-width: 3.2; stroke-linecap: round; stroke-linejoin: round; }
+    .ink-rear { fill: #F2F2F5; stroke: #111111; stroke-width: 3.0; stroke-linecap: round; stroke-linejoin: round; }
+    .ink-line { fill: none; stroke: #111111; stroke-width: 3.0; stroke-linecap: round; stroke-linejoin: round; }
+    .ink-thin { fill: none; stroke: #111111; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
+    .ink-solid { fill: #111111; stroke: #111111; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
+    
+
+    .ripple-a { transform-origin: 122px 74px;  }
+    .ripple-b { transform-origin: 338px 78px;  }
+    
+  </style>
+  <g id="part-puddle-1">
+    <path class="ink-rear" d="M32 74 C36 52 98 48 158 54 C214 60 226 84 182 94 C132 104 28 96 32 74 Z" />
+    <ellipse cx="122" cy="74" rx="22" ry="6" class="ink-thin ripple-a" />
+  </g>
+  <g id="part-puddle-2">
+    <path class="ink-rear" d="M266 78 C272 62 322 58 372 64 C412 68 416 88 378 94 C334 100 262 94 266 78 Z" />
+    <ellipse cx="338" cy="78" rx="18" ry="5" class="ink-thin ripple-b" />
+  </g>
+</svg>

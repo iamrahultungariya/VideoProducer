@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="180" height="260" viewBox="0 0 180 260" role="img" aria-labelledby="asset-title asset-desc">
+  <title id="asset-title">Street Prop - Street Mailbox</title>
+  <desc id="asset-desc">Minimalist hand-drawn classic rounded postbox mailbox on a stand.</desc>
+  <style>
+    .ink { fill: #FFFFFF; stroke: #111111; stroke-width: 3.2; stroke-linecap: round; stroke-linejoin: round; }
+    .ink-rear { fill: #F2F2F5; stroke: #111111; stroke-width: 3.0; stroke-linecap: round; stroke-linejoin: round; }
+    .ink-line { fill: none; stroke: #111111; stroke-width: 3.0; stroke-linecap: round; stroke-linejoin: round; }
+    .ink-thin { fill: none; stroke: #111111; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
+    .ink-solid { fill: #111111; stroke: #111111; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
+    
+
+  </style>
+  <g id="part-mailbox">
+    <rect x="78" y="156" width="24" height="82" class="ink" />
+    <path class="ink" d="M56 238 L124 238 L128 248 L52 248 Z" />
+    <path class="ink" d="M48 76 C48 40 132 40 132 76 L132 162 L48 162 Z" />
+    <rect x="64" y="76" width="52" height="12" rx="4" class="ink-solid" />
+    <rect x="64" y="102" width="52" height="34" rx="4" class="ink-rear" />
+    <path class="ink-thin" d="M74 114 L106 114 M74 124 L98 124" />
+  </g>
+</svg>

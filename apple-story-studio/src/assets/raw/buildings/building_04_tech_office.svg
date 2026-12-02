@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="440" height="520" viewBox="0 0 440 520" role="img" aria-labelledby="asset-title asset-desc">
+  <title id="asset-title">Building - Tech Office Studio</title>
+  <desc id="asset-desc">Minimalist hand-drawn modern glass and frame tech studio office building.</desc>
+  <style>
+    .ink { fill: #FFFFFF; stroke: #111111; stroke-width: 3.2; stroke-linecap: round; stroke-linejoin: round; }
+    .ink-rear { fill: #F2F2F5; stroke: #111111; stroke-width: 3.0; stroke-linecap: round; stroke-linejoin: round; }
+    .ink-line { fill: none; stroke: #111111; stroke-width: 3.0; stroke-linecap: round; stroke-linejoin: round; }
+    .ink-thin { fill: none; stroke: #111111; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
+    .ink-solid { fill: #111111; stroke: #111111; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
+    
+
+  </style>
+  <g id="part-tech-office">
+    <rect x="44" y="64" width="352" height="428" class="ink" />
+    <rect x="34" y="50" width="372" height="16" class="ink-rear" />
+    <!-- Rooftop deck / AC unit -->
+    <rect x="282" y="24" width="76" height="26" class="ink" />
+    <path class="ink-thin" d="M294 34 L346 34 M294 42 L346 42" />
+    <!-- Curtain wall glass bays -->
+    <rect x="68" y="92" width="304" height="78" class="ink-rear" />
+    <rect x="68" y="192" width="304" height="78" class="ink-rear" />
+    <rect x="68" y="292" width="304" height="78" class="ink-rear" />
+    <!-- Vertical mullions -->
+    <path class="ink-line" d="M144 92 L144 170 M220 92 L220 170 M296 92 L296 170" />
+    <path class="ink-line" d="M144 192 L144 270 M220 192 L220 270 M296 192 L296 270" />
+    <path class="ink-line" d="M144 292 L144 370 M220 292 L220 370 M296 292 L296 370" />
+    <!-- Glass sheen diagonals -->
+    <path class="ink-thin" d="M84 120 L108 102 M236 224 L264 202 M312 326 L340 304" />
+    <!-- Ground floor lobby -->
+    <rect x="156" y="394" width="128" height="98" class="ink" />
+    <line x1="220" y1="394" x2="220" y2="492" class="ink-line" />
+    <path class="ink" d="M138 386 L302 386 L302 396 L138 396 Z" />
+    <rect x="74" y="408" width="60" height="60" class="ink-rear" />
+    <rect x="306" y="408" width="60" height="60" class="ink-rear" />
+    <line x1="20" y1="492" x2="420" y2="492" class="ink-line" />
+  </g>
+</svg>

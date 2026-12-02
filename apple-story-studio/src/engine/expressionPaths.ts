@@ -1,7 +1,7 @@
 import { interpolate } from 'remotion';
 import type { CharacterAsset } from '../registry/assetCatalog';
 import type { EmotionState } from '../schema/story.schema';
-import { APPLE_THEME } from '../theme/tokens';
+import { APPLE_THEME, MONOCHROME_MODE, resolveInkPalette } from '../theme/tokens';
 
 export type CharacterFraming = 'full' | 'bust' | 'avatar';
 
@@ -54,11 +54,14 @@ export function computeExpressionSvgParts(input: ExpressionSpecInput): Expressio
   const showOriginalMouth = emotion === 'neutral' && mouthOpenAmount < 0.08;
   const cheekY = (ly + ry) / 2 + 22;
 
+  const cheekColor = MONOCHROME_MODE
+    ? 'rgba(29, 29, 31, 0.12)'
+    : APPLE_THEME.colors.accents.cheekPink;
   const cheekBlush =
     emotion === 'smile' || emotion === 'happy_laugh'
       ? [
-          { cx: lx - 8, cy: cheekY, rx: 11, ry: 6, fill: APPLE_THEME.colors.accents.cheekPink, opacity: 0.38 },
-          { cx: rx + 8, cy: cheekY, rx: 11, ry: 6, fill: APPLE_THEME.colors.accents.cheekPink, opacity: 0.38 },
+          { cx: lx - 8, cy: cheekY, rx: 11, ry: 6, fill: cheekColor, opacity: 0.38 },
+          { cx: rx + 8, cy: cheekY, rx: 11, ry: 6, fill: cheekColor, opacity: 0.38 },
         ]
       : [];
 
@@ -291,14 +294,15 @@ export function serializeExpressionSvgGroup(
       `    <path d="${b}" fill="none" stroke="${ink}" stroke-width="2.8" stroke-linecap="round" />`,
     );
   }
+  const palette = resolveInkPalette('day');
   for (const t of parts.tearPaths) {
     lines.push(
-      `    <path d="${t.d}" fill="${APPLE_THEME.colors.accents.sky}" opacity="${t.opacity.toFixed(2)}" />`,
+      `    <path d="${t.d}" fill="${palette.tearFill}" opacity="${t.opacity.toFixed(2)}" />`,
     );
   }
   if (parts.angerTransform && parts.angerPaths.length > 0) {
     lines.push(
-      `    <g transform="${parts.angerTransform}" stroke="${APPLE_THEME.colors.accents.red}" stroke-width="2.5" stroke-linecap="round" fill="none">`,
+      `    <g transform="${parts.angerTransform}" stroke="${palette.angerStroke}" stroke-width="2.5" stroke-linecap="round" fill="none">`,
     );
     for (const ap of parts.angerPaths) {
       lines.push(`      <path d="${ap}" />`);

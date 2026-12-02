@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="240" height="240" viewBox="0 0 240 240" role="img" aria-labelledby="asset-title asset-desc">
+  <title id="asset-title">Hand Prop - Open Umbrella</title>
+  <desc id="asset-desc">Minimalist hand-drawn open umbrella with curved handle for rain scenes.</desc>
+  <style>
+    .ink { fill: #FFFFFF; stroke: #111111; stroke-width: 3.2; stroke-linecap: round; stroke-linejoin: round; }
+    .ink-line { fill: none; stroke: #111111; stroke-width: 3.2; stroke-linecap: round; stroke-linejoin: round; }
+  </style>
+  <g id="part-umbrella">
+    <path class="ink-line" d="M120 26 L120 198 C120 214 102 214 102 200" />
+    <path class="ink" d="M22 114 C28 58 72 34 120 34 C168 34 212 58 218 114 C202 104 186 104 172 114 C156 104 138 104 120 114 C102 104 84 104 68 114 C54 104 38 104 22 114 Z" />
+    <path class="ink-line" d="M120 34 C94 56 76 82 68 114 M120 34 C146 56 164 82 172 114 M120 34 L120 114" />
+  </g>
+</svg>

@@ -1,5 +1,5 @@
 import React from 'react';
-import { Audio, Sequence, staticFile, useCurrentFrame, useVideoConfig } from 'remotion';
+import { Audio, Easing, Sequence, interpolate, staticFile, useCurrentFrame, useVideoConfig } from 'remotion';
 import { useAudioData, visualizeAudio } from '@remotion/media-utils';
 import { APPLE_THEME } from '../theme/tokens';
 import type { AudioCue, SceneSpec } from '../schema/story.schema';
@@ -85,15 +85,95 @@ const CueEnergyEvaluator: React.FC<{
   );
 };
 
+export function resolveActiveSpeakerUid(scene: SceneSpec, frame: number): string | null {
+  const cues = (scene.audioCues ?? []).filter((c) => Boolean(c.speakerUid));
+  if (cues.length > 0) {
+    const active = cues.find(
+      (c) =>
+        frame >= c.startFrame &&
+        (c.durationFrames === undefined || frame < c.startFrame + c.durationFrames),
+    );
+    if (active?.speakerUid) return active.speakerUid;
+
+    // Hold previous speaker during short pauses between dialogue turns
+    let latestPast: AudioCue | null = null;
+    for (const c of cues) {
+      if (c.startFrame <= frame && (!latestPast || c.startFrame >= latestPast.startFrame)) {
+        latestPast = c;
+      }
+    }
+    if (latestPast?.speakerUid) return latestPast.speakerUid;
+    return cues[0].speakerUid ?? null;
+  }
+
+  const speakingActor = scene.characters.find((c) => c.speaking);
+  return speakingActor?.uid ?? scene.characters[0]?.uid ?? null;
+}
+
 export const SceneRenderer: React.FC<{
   scene: SceneSpec;
   isShort?: boolean;
 }> = ({ scene, isShort = false }) => {
+  const frame = useCurrentFrame();
   const { width, height } = useVideoConfig();
 
   const stageScale = isShort ? 0.72 : 1;
   const stageOffsetX = isShort ? -(1920 * stageScale - width) / 2 : 0;
   const stageOffsetY = isShort ? (height - 1080 * stageScale) * 0.45 : 0;
+
+  const activeSpeakerUid = resolveActiveSpeakerUid(scene, frame);
+  const isOtsScene =
+    scene.shotType === 'ots' &&
+    scene.otsAutoSwitch !== false &&
+    scene.characters.length >= 2 &&
+    activeSpeakerUid !== null;
+
+  const focusActor =
+    scene.characters.find((c) => c.uid === activeSpeakerUid) ?? scene.characters[0] ?? null;
+  let focusTarget: { x: number; y: number } | null = null;
+  if (focusActor) {
+    const isLoc = focusActor.action === 'walk' || focusActor.action === 'run';
+    const p = interpolate(frame, [0, Math.max(1, scene.durationFrames - 1)], [0, 1], {
+      extrapolateLeft: 'clamp',
+      extrapolateRight: 'clamp',
+      easing: isLoc ? Easing.linear : Easing.inOut(Easing.cubic),
+    });
+    const fx = interpolate(p, [0, 1], [focusActor.x, focusActor.toX ?? focusActor.x]);
+    const fy = interpolate(p, [0, 1], [focusActor.y, focusActor.toY ?? focusActor.y]);
+    focusTarget = {
+      x: fx * stageScale + stageOffsetX,
+      y: fy * stageScale + stageOffsetY,
+    };
+  }
+
+  const resolvedCharacters = scene.characters
+    .map((actor, idx) => {
+      const isLocomotion = actor.action === 'walk' || actor.action === 'run';
+      let resolvedView: 'front' | 'side' | 'back' = 'front';
+      let otsScaleMultiplier = 1;
+      let zOrder = 1;
+
+      if (isLocomotion) {
+        resolvedView = 'side';
+      } else if (actor.view && actor.view !== 'auto') {
+        resolvedView = actor.view;
+        if (resolvedView === 'back') {
+          otsScaleMultiplier = 1.28;
+          zOrder = 2;
+        }
+      } else if (isOtsScene) {
+        if (actor.uid === activeSpeakerUid) {
+          resolvedView = 'front';
+          zOrder = 1;
+        } else if (idx <= 1 || scene.characters[0]?.uid === activeSpeakerUid) {
+          resolvedView = 'back';
+          otsScaleMultiplier = 1.28;
+          zOrder = 2;
+        }
+      }
+      return { actor, resolvedView, otsScaleMultiplier, zOrder };
+    })
+    .sort((a, b) => a.zOrder - b.zOrder);
 
   const farProps = scene.props.filter((p) => p.depth === 'far');
   const midProps = scene.props.filter((p) => p.depth === 'mid');
@@ -130,7 +210,13 @@ export const SceneRenderer: React.FC<{
         fallingLeavesCount={scene.fallingLeavesCount}
         groundY={isShort ? scene.groundY * stageScale + stageOffsetY : scene.groundY}
       >
-        <CameraRig camera={scene.camera} durationFrames={scene.durationFrames}>
+        <CameraRig
+          camera={scene.camera}
+          durationFrames={scene.durationFrames}
+          shotType={scene.shotType}
+          focusTarget={focusTarget}
+          isShort={isShort}
+        >
           <div
             style={{
               position: 'absolute',
@@ -167,12 +253,14 @@ export const SceneRenderer: React.FC<{
               />
             )}
 
-            {scene.characters.map((actor) => (
+            {resolvedCharacters.map(({ actor, resolvedView, otsScaleMultiplier }) => (
               <CharacterRig
                 key={actor.uid}
                 actor={actor}
                 durationFrames={scene.durationFrames}
                 timeOfDay={scene.timeOfDay}
+                resolvedView={resolvedView}
+                otsScaleMultiplier={otsScaleMultiplier}
               />
             ))}
 

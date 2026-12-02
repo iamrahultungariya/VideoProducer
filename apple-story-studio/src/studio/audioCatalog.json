@@ -1,0 +1,420 @@
+[
+  {
+    "id": "rohan",
+    "name": "Rohan",
+    "assetId": "character_01_turtleneck_man",
+    "category": "character",
+    "role": "Lead — The Eternal '5-Minute' Friend",
+    "scenes": "Scenes 1–6",
+    "sampleText": "अरे बस सिग्नल पे हूँ यार, पाँच मिनट में पहुँचा! ट्रैफिक बहुत है आज।",
+    "variants": [
+      {
+        "id": "rohan_v1",
+        "label": "Variant 1 — Natural Casual",
+        "audioUrl": "/audio/variants/rohan_v1.wav",
+        "durationSec": 6.55,
+        "pitchInfo": "Medium (+2 Hz)",
+        "toneInfo": "Warm, conversational, relatable",
+        "expressionInfo": "Confident white-lie & friendly smile"
+      },
+      {
+        "id": "rohan_v2",
+        "label": "Variant 2 — Hurried & Breathless",
+        "audioUrl": "/audio/variants/rohan_v2.wav",
+        "durationSec": 5.95,
+        "pitchInfo": "Medium-High (+7 Hz)",
+        "toneInfo": "Fast, urgent, slightly panicked",
+        "expressionInfo": "Sprinting out the door, out of breath"
+      },
+      {
+        "id": "rohan_v3",
+        "label": "Variant 3 — Deep Deadpan",
+        "audioUrl": "/audio/variants/rohan_v3.wav",
+        "durationSec": 7.03,
+        "pitchInfo": "Low-Medium (-8 Hz)",
+        "toneInfo": "Calm, dry, deadpan comic",
+        "expressionInfo": "Tired sigh at red light, straight-faced"
+      }
+    ]
+  },
+  {
+    "id": "meera",
+    "name": "Meera",
+    "assetId": "character_02_long_wavy_woman",
+    "category": "character",
+    "role": "Best Friend — The Timekeeper",
+    "scenes": "Scenes 1, 5, 6",
+    "sampleText": "रोहन, दस बजकर पंद्रह मिनट हो गए। कहाँ है तू? मुझे पता था तू लेट आएगा।",
+    "variants": [
+      {
+        "id": "meera_v1",
+        "label": "Variant 1 — Sharp & Knowing",
+        "audioUrl": "/audio/variants/meera_v1.wav",
+        "durationSec": 8.35,
+        "pitchInfo": "Natural Mid (0 Hz)",
+        "toneInfo": "Crisp, deadpan, unbothered",
+        "expressionInfo": "Raised eyebrow, reading newspaper at cafe"
+      },
+      {
+        "id": "meera_v2",
+        "label": "Variant 2 — Playful Teasing",
+        "audioUrl": "/audio/variants/meera_v2.wav",
+        "durationSec": 7.99,
+        "pitchInfo": "Bright (+9 Hz)",
+        "toneInfo": "Light, witty, smiling sarcasm",
+        "expressionInfo": "Amused smirk & laughing at 10:25 twist"
+      },
+      {
+        "id": "meera_v3",
+        "label": "Variant 3 — Phone-Call Warm",
+        "audioUrl": "/audio/variants/meera_v3.wav",
+        "durationSec": 8.95,
+        "pitchInfo": "Warm Low-Mid (-5 Hz)",
+        "toneInfo": "Calm, grounded, slight phone filter",
+        "expressionInfo": "Checking watch on morning phone call"
+      }
+    ]
+  },
+  {
+    "id": "kabir",
+    "name": "Kabir",
+    "assetId": "character_03_cap_glasses",
+    "category": "character",
+    "role": "Neighborhood Scooter Guy",
+    "scenes": "Scene 3",
+    "sampleText": "भाई, ऑफिस के लिए लेट है या डेट के लिए? चल निकल जल्दी!",
+    "variants": [
+      {
+        "id": "kabir_v1",
+        "label": "Variant 1 — Cheeky Street-Smart",
+        "audioUrl": "/audio/variants/kabir_v1.wav",
+        "durationSec": 5.4,
+        "pitchInfo": "High (+14 Hz)",
+        "toneInfo": "Energetic, teasing, youthful",
+        "expressionInfo": "Cheeky grin while riding past on scooter"
+      },
+      {
+        "id": "kabir_v2",
+        "label": "Variant 2 — Fast Drive-By Taunt",
+        "audioUrl": "/audio/variants/kabir_v2.wav",
+        "durationSec": 5.04,
+        "pitchInfo": "Very High (+18 Hz)",
+        "toneInfo": "Snappy, outdoor open-air",
+        "expressionInfo": "Quick shout over scooter engine"
+      },
+      {
+        "id": "kabir_v3",
+        "label": "Variant 3 — Chill Sarcastic",
+        "audioUrl": "/audio/variants/kabir_v3.wav",
+        "durationSec": 5.93,
+        "pitchInfo": "Medium-High (+8 Hz)",
+        "toneInfo": "Relaxed, unhurried, dry taunt",
+        "expressionInfo": "Cool sunglasses nod at red light"
+      }
+    ]
+  },
+  {
+    "id": "sharma_uncle",
+    "name": "Sharma Uncle",
+    "assetId": "character_06_bearded_glasses_man",
+    "category": "character",
+    "role": "Morning-Walk Neighbor",
+    "scenes": "Scene 4",
+    "sampleText": "अरे रोहन बेटा! आजकल दिखते ही नहीं। जॉब कैसी चल रही है, और शादी का क्या सोचा?",
+    "variants": [
+      {
+        "id": "sharma_v1",
+        "label": "Variant 1 — Warm Elderly Booming",
+        "audioUrl": "/audio/variants/sharma_v1.wav",
+        "durationSec": 9.77,
+        "pitchInfo": "Deep (-22 Hz)",
+        "toneInfo": "Fatherly, warm, resonant",
+        "expressionInfo": "Big welcoming smile & enthusiastic wave"
+      },
+      {
+        "id": "sharma_v2",
+        "label": "Variant 2 — Extra Cheerful Morning",
+        "audioUrl": "/audio/variants/sharma_v2.wav",
+        "durationSec": 9.17,
+        "pitchInfo": "Low-Mid (-15 Hz)",
+        "toneInfo": "Upbeat, loud, park-ambient",
+        "expressionInfo": "Excited to chat while walking puppy"
+      },
+      {
+        "id": "sharma_v3",
+        "label": "Variant 3 — Slow Nosy Grandpa",
+        "audioUrl": "/audio/variants/sharma_v3.wav",
+        "durationSec": 9.8,
+        "pitchInfo": "Very Deep (-28 Hz)",
+        "toneInfo": "Slow, lingering, curious",
+        "expressionInfo": "Asking 'shaadi ka kya socha' with raised brow"
+      }
+    ]
+  },
+  {
+    "id": "sfx_phone_ring",
+    "name": "Phone Ring & Pickup",
+    "assetId": "hand_prop_smartphone",
+    "category": "sfx",
+    "role": "Scene 1 — Meera's Morning Call",
+    "scenes": "Scene 1",
+    "sampleText": "Smartphone ringtone + pickup click",
+    "variants": [
+      {
+        "id": "phone_v1",
+        "label": "Variant 1 — Classic Marimba Ping",
+        "audioUrl": "/audio/variants/phone_v1.wav",
+        "durationSec": 3.2,
+        "pitchInfo": "Bright (880–1568 Hz)",
+        "toneInfo": "Clean, crisp mobile chime",
+        "expressionInfo": "Urgent morning wake-up call"
+      },
+      {
+        "id": "phone_v2",
+        "label": "Variant 2 — Soft Chime + Vibrate",
+        "audioUrl": "/audio/variants/phone_v2.wav",
+        "durationSec": 3.2,
+        "pitchInfo": "Mid-Bright (659 Hz)",
+        "toneInfo": "Gentle chime with table buzz",
+        "expressionInfo": "Subtle bedroom ambience"
+      },
+      {
+        "id": "phone_v3",
+        "label": "Variant 3 — Dual-Tone Ring + Click",
+        "audioUrl": "/audio/variants/phone_v3.wav",
+        "durationSec": 3.2,
+        "pitchInfo": "Crisp High (1046 Hz)",
+        "toneInfo": "Snappy, classic ring + click",
+        "expressionInfo": "Quick pickup beat"
+      }
+    ]
+  },
+  {
+    "id": "sfx_cat",
+    "name": "Judging Cat",
+    "assetId": "creature_02_sitting_cat",
+    "category": "sfx",
+    "role": "Scene 1 — Bedroom Lie Detector",
+    "scenes": "Scene 1",
+    "sampleText": "Tail-wag stare + subtle cat reaction",
+    "variants": [
+      {
+        "id": "cat_v1",
+        "label": "Variant 1 — Judging 'Meow?'",
+        "audioUrl": "/audio/variants/cat_v1.wav",
+        "durationSec": 2.2,
+        "pitchInfo": "Mid-High (420→600 Hz)",
+        "toneInfo": "Questioning, deadpan",
+        "expressionInfo": "Staring at Rohan's 400th lie"
+      },
+      {
+        "id": "cat_v2",
+        "label": "Variant 2 — Soft Purr-Mrrp",
+        "audioUrl": "/audio/variants/cat_v2.wav",
+        "durationSec": 2.2,
+        "pitchInfo": "Low Purr (28 Hz) + Chirp",
+        "toneInfo": "Unimpressed, cozy",
+        "expressionInfo": "Slow tail wag on bedroom floor"
+      },
+      {
+        "id": "cat_v3",
+        "label": "Variant 3 — Sassy High Chirp",
+        "audioUrl": "/audio/variants/cat_v3.wav",
+        "durationSec": 2.2,
+        "pitchInfo": "High (560→800 Hz)",
+        "toneInfo": "Sharp, witty reaction",
+        "expressionInfo": "Quick side-eye beat"
+      }
+    ]
+  },
+  {
+    "id": "sfx_door_footsteps",
+    "name": "Door Slam & Sprint",
+    "assetId": "house_02_two_story_home",
+    "category": "sfx",
+    "role": "Scene 2 — Olympic Sprint Exit",
+    "scenes": "Scene 2",
+    "sampleText": "Door slam + rapid running footsteps",
+    "variants": [
+      {
+        "id": "door_v1",
+        "label": "Variant 1 — Crisp Slam + Fast Sprint",
+        "audioUrl": "/audio/variants/door_v1.wav",
+        "durationSec": 4.0,
+        "pitchInfo": "Punchy Mid-Low (110 Hz)",
+        "toneInfo": "Energetic, comedic rush",
+        "expressionInfo": "Bursting out of the house"
+      },
+      {
+        "id": "door_v2",
+        "label": "Variant 2 — Heavy Thud + Brisk Jog",
+        "audioUrl": "/audio/variants/door_v2.wav",
+        "durationSec": 4.0,
+        "pitchInfo": "Deep (82 Hz)",
+        "toneInfo": "Solid wood thud, steady pace",
+        "expressionInfo": "Slightly heavier backpack run"
+      },
+      {
+        "id": "door_v3",
+        "label": "Variant 3 — Light Latch + Rapid Steps",
+        "audioUrl": "/audio/variants/door_v3.wav",
+        "durationSec": 4.0,
+        "pitchInfo": "Snappy High-Mid",
+        "toneInfo": "Quick latch + fast cadence",
+        "expressionInfo": "Light-footed morning dash"
+      }
+    ]
+  },
+  {
+    "id": "sfx_birds",
+    "name": "Flying Birds",
+    "assetId": "creature_01_flying_birds",
+    "category": "sfx",
+    "role": "Scene 2 — Startled Tree Flock",
+    "scenes": "Scene 2",
+    "sampleText": "Wing flutter + morning bird chirps",
+    "variants": [
+      {
+        "id": "birds_v1",
+        "label": "Variant 1 — Morning Sparrows + Flutter",
+        "audioUrl": "/audio/variants/birds_v1.wav",
+        "durationSec": 3.5,
+        "pitchInfo": "Bright (2.6–3.5 kHz)",
+        "toneInfo": "Airy, natural outdoor",
+        "expressionInfo": "Birds scattering as Rohan runs"
+      },
+      {
+        "id": "birds_v2",
+        "label": "Variant 2 — Startled Flock Scatter",
+        "audioUrl": "/audio/variants/birds_v2.wav",
+        "durationSec": 3.5,
+        "pitchInfo": "High (3.1–4.0 kHz)",
+        "toneInfo": "Fast, busy flock chirps",
+        "expressionInfo": "Sudden burst from tree"
+      },
+      {
+        "id": "birds_v3",
+        "label": "Variant 3 — Soft Park Songbirds",
+        "audioUrl": "/audio/variants/birds_v3.wav",
+        "durationSec": 3.5,
+        "pitchInfo": "Warm High (2.2 kHz)",
+        "toneInfo": "Gentle, melodic morning",
+        "expressionInfo": "Subtle background life"
+      }
+    ]
+  },
+  {
+    "id": "sfx_traffic",
+    "name": "Bus, Taxi & Scooter",
+    "assetId": "vehicle_03_scooter",
+    "category": "sfx",
+    "role": "Scene 3 — Red Light Crosswalk",
+    "scenes": "Scene 3",
+    "sampleText": "City bus whoosh + taxi beep + scooter puddle splash",
+    "variants": [
+      {
+        "id": "traffic_v1",
+        "label": "Variant 1 — Balanced City Crosswalk",
+        "audioUrl": "/audio/variants/traffic_v1.wav",
+        "durationSec": 5.0,
+        "pitchInfo": "Full-Range (82–4800 Hz)",
+        "toneInfo": "Clear bus, crisp horn, splash",
+        "expressionInfo": "Busy morning signal"
+      },
+      {
+        "id": "traffic_v2",
+        "label": "Variant 2 — Deep Diesel Bus + Soft Horn",
+        "audioUrl": "/audio/variants/traffic_v2.wav",
+        "durationSec": 5.0,
+        "pitchInfo": "Low-Heavy (68 Hz)",
+        "toneInfo": "Heavier bus rumble, mellow horn",
+        "expressionInfo": "Comedic stuck-at-signal mood"
+      },
+      {
+        "id": "traffic_v3",
+        "label": "Variant 3 — Light Traffic + Zippy Scooter",
+        "audioUrl": "/audio/variants/traffic_v3.wav",
+        "durationSec": 5.0,
+        "pitchInfo": "Mid-Bright (466 Hz horn)",
+        "toneInfo": "Quick, light street pass-by",
+        "expressionInfo": "Fast Kabir scooter entrance"
+      }
+    ]
+  },
+  {
+    "id": "sfx_puppy_park",
+    "name": "Puppy & Park Fountain",
+    "assetId": "nature_02_pet_dog",
+    "category": "sfx",
+    "role": "Scene 4 — Sharma Uncle's Dog",
+    "scenes": "Scene 4",
+    "sampleText": "Cute puppy bark + park fountain trickle",
+    "variants": [
+      {
+        "id": "puppy_v1",
+        "label": "Variant 1 — Cute High Yip-Yip + Fountain",
+        "audioUrl": "/audio/variants/puppy_v1.wav",
+        "durationSec": 3.5,
+        "pitchInfo": "Cute High (580 Hz)",
+        "toneInfo": "Playful, friendly",
+        "expressionInfo": "Puppy trotting after Rohan"
+      },
+      {
+        "id": "puppy_v2",
+        "label": "Variant 2 — Double Bark + Park Ambience",
+        "audioUrl": "/audio/variants/puppy_v2.wav",
+        "durationSec": 3.5,
+        "pitchInfo": "Mid-High (480 Hz)",
+        "toneInfo": "Warm, cheerful",
+        "expressionInfo": "Happy morning walk energy"
+      },
+      {
+        "id": "puppy_v3",
+        "label": "Variant 3 — Tiny Single Woof",
+        "audioUrl": "/audio/variants/puppy_v3.wav",
+        "durationSec": 3.5,
+        "pitchInfo": "Soft Mid (410 Hz)",
+        "toneInfo": "Gentle, non-intrusive",
+        "expressionInfo": "Quick cute beat behind Uncle"
+      }
+    ]
+  },
+  {
+    "id": "sfx_cafe_outro",
+    "name": "Cafe Cup Slide & Bicycle Bell",
+    "assetId": "hand_prop_coffee_cup",
+    "category": "sfx",
+    "role": "Scenes 5–6 — Cozy Cafe & 10:25 Outro",
+    "scenes": "Scenes 5, 6",
+    "sampleText": "Lo-fi chord + coffee cup slide + bicycle bell",
+    "variants": [
+      {
+        "id": "cafe_v1",
+        "label": "Variant 1 — Warm Cmaj7 + Cup + Bell",
+        "audioUrl": "/audio/variants/cafe_v1.wav",
+        "durationSec": 4.8,
+        "pitchInfo": "Warm Major7",
+        "toneInfo": "Cozy, heartwarming, upbeat",
+        "expressionInfo": "Friendly laugh & 10:25 reveal"
+      },
+      {
+        "id": "cafe_v2",
+        "label": "Variant 2 — Cozy Amaj7 + Ceramic Clink",
+        "audioUrl": "/audio/variants/cafe_v2.wav",
+        "durationSec": 4.8,
+        "pitchInfo": "Mellow Major7",
+        "toneInfo": "Soft acoustic cafe vibe",
+        "expressionInfo": "Relaxed morning hangout"
+      },
+      {
+        "id": "cafe_v3",
+        "label": "Variant 3 — Gentle Fmaj7 + Outro Sparkle",
+        "audioUrl": "/audio/variants/cafe_v3.wav",
+        "durationSec": 4.8,
+        "pitchInfo": "Soft Warm Fmaj7",
+        "toneInfo": "Nostalgic, calm fade-out",
+        "expressionInfo": "Ending bicycle roll-past"
+      }
+    ]
+  }
+]

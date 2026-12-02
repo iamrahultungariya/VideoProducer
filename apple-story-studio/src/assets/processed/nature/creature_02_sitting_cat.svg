@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 220 220" width="220" height="220">
+  <title>Creature - Sitting Cat with Tail Wag</title>
+<style>
+    .creature_02_sitting_cat-ink { fill: #FFFFFF; stroke: #111111; stroke-width: 3.2; stroke-linecap: round; stroke-linejoin: round; }
+    .creature_02_sitting_cat-ink-rear { fill: #F2F2F5; stroke: #111111; stroke-width: 3.0; stroke-linecap: round; stroke-linejoin: round; }
+    .creature_02_sitting_cat-ink-line { fill: none; stroke: #111111; stroke-width: 3.0; stroke-linecap: round; stroke-linejoin: round; }
+    .creature_02_sitting_cat-ink-thin { fill: none; stroke: #111111; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
+    .creature_02_sitting_cat-ink-solid { fill: #111111; stroke: #111111; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
+    
+
+    #cat-tail { transform-origin: 138px 174px;  }
+    
+  </style>
+  <g id="cat-tail">
+    <path class="creature_02_sitting_cat-ink-line" d="M136 176 C176 174 190 144 176 116 C168 100 184 92 192 104" stroke-width="5.5" />
+  </g>
+  <g id="part-cat-body">
+    <path class="creature_02_sitting_cat-ink" d="M68 184 C64 146 72 114 96 108 C122 104 144 134 142 184 Z" />
+    <!-- Front paws -->
+    <path class="creature_02_sitting_cat-ink-line" d="M90 146 L90 184 M112 146 L112 184" />
+    <!-- Head & Ears -->
+    <path class="creature_02_sitting_cat-ink" d="M72 82 L68 50 L92 64 C100 62 110 62 118 64 L138 50 L134 82 C140 94 134 114 104 114 C74 114 66 96 72 82 Z" />
+    <circle cx="92" cy="88" r="2.6" fill="#111111" />
+    <circle cx="116" cy="88" r="2.6" fill="#111111" />
+    <path class="creature_02_sitting_cat-ink-thin" d="M101 94 L104 97 L107 94 M104 97 C101 102 96 102 94 100 M104 97 C107 102 112 102 114 100" />
+    <!-- Whiskers -->
+    <path class="creature_02_sitting_cat-ink-thin" d="M78 92 L58 88 M78 98 L58 100 M128 92 L148 88 M128 98 L148 100" />
+  </g>
+</svg>

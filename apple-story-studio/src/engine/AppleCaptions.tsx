@@ -1,6 +1,6 @@
 import React from 'react';
 import { interpolate, spring, useCurrentFrame, useVideoConfig } from 'remotion';
-import { APPLE_THEME } from '../theme/tokens';
+import { APPLE_THEME, MONOCHROME_MODE, resolveInkPalette } from '../theme/tokens';
 import type { CaptionBeat, TimeOfDay } from '../schema/story.schema';
 
 export const AppleCaptions: React.FC<{
@@ -30,6 +30,7 @@ export const AppleCaptions: React.FC<{
   );
 
   const isNight = timeOfDay === 'night';
+  const palette = resolveInkPalette(timeOfDay);
   const words = active.text.split(' ');
   const highlightLower = active.highlightWord?.toLowerCase();
 
@@ -75,7 +76,9 @@ export const AppleCaptions: React.FC<{
             <span
               key={idx}
               style={{
-                color: isHighlighted ? APPLE_THEME.colors.accents.blue : 'inherit',
+                color: isHighlighted ? palette.captionHighlight : 'inherit',
+                textDecoration: isHighlighted && MONOCHROME_MODE ? 'underline' : 'none',
+                textUnderlineOffset: 5,
                 marginRight: idx < words.length - 1 ? 8 : 0,
               }}
             >

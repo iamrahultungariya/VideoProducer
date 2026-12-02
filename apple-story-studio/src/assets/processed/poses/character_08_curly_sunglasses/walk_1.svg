@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="362" height="1146" viewBox="0.0 0.0 362 1146">
+  <title>Character 8 - Curly Hair &amp; Sunglasses - Walk 1</title>
+  <g id="walk-frame-1" transform="translate(0 14) rotate(6.0 181.0 630.0)">
+    <ellipse cx="232.7" cy="519.8" rx="12" ry="10" fill="#EFEFF4" stroke="#1D1D1F" stroke-width="3.8" />
+    <path d="M 162.1 284.6 L 179.1 432.3 L 206.9 429.7 L 195.9 281.4 Z" fill="#EFEFF4" stroke="#1D1D1F" stroke-width="4.2" stroke-linejoin="round" />
+    <path d="M 181.1 436.3 L 217.9 511.1 L 236.1 502.9 L 204.9 425.7 Z" fill="#EFEFF4" stroke="#1D1D1F" stroke-width="4.2" stroke-linejoin="round" />
+    <circle cx="193.0" cy="431.0" r="12" fill="#EFEFF4" />
+    <path d="M 104.9 1057.0 L 92.9 1077.8 L 143.1 1106.8 Q 150.8 1097.4 130.9 1072.0 Z" fill="#EFEFF4" stroke="#1D1D1F" stroke-width="4.2" stroke-linejoin="round" />
+    <path d="M 156.3 625.9 L 129.3 818.7 L 168.7 825.3 L 205.7 634.1 Z" fill="#EFEFF4" stroke="#1D1D1F" stroke-width="4.4" stroke-linejoin="round" />
+    <path d="M 130.2 819.5 L 103.1 1062.2 L 130.9 1065.8 L 167.8 824.5 Z" fill="#EFEFF4" stroke="#1D1D1F" stroke-width="4.4" stroke-linejoin="round" />
+    <circle cx="149.0" cy="822.0" r="18" fill="#EFEFF4" />
+    <path d="M 195.0 1082.0 L 195.0 1106.0 L 253.0 1106.0 Q 255.0 1094.0 225.0 1082.0 Z" fill="#FFFFFF" stroke="#1D1D1F" stroke-width="4.2" stroke-linejoin="round" />
+    <path d="M 156.2 633.1 L 185.2 826.5 L 224.8 821.5 L 205.8 626.9 Z" fill="#FFFFFF" stroke="#1D1D1F" stroke-width="4.4" stroke-linejoin="round" />
+    <path d="M 186.0 824.3 L 195.0 1082.2 L 223.0 1081.8 L 224.0 823.7 Z" fill="#FFFFFF" stroke="#1D1D1F" stroke-width="4.4" stroke-linejoin="round" />
+    <circle cx="205.0" cy="824.0" r="18" fill="#FFFFFF" />
+    
+    <rect x="165.0" y="231.0" width="32" height="30" rx="6" fill="#FFFFFF" stroke="#1D1D1F" stroke-width="4" />
+    <path d="M 147.0 259.0
+             Q 181.0 249.0 215.0 261.0
+             L 219.0 638.0
+             Q 181.0 646.0 143.0 638.0 Z"
+          fill="#FFFFFF" stroke="#1D1D1F" stroke-width="4.5" stroke-linejoin="round" />
+    <path d="M 143.0 157.0 C 141.0 99.0, 233.0 99.0, 237.0 153.0 L 246.0 177.0 L 235.0 183.0 C 235.0 215.0, 209.0 229.0, 181.0 225.0 C 153.0 221.0, 145.0 191.0, 143.0 157.0 Z" fill="#FFFFFF" stroke="#1D1D1F" stroke-width="4.5" stroke-linejoin="round" />
+    <ellipse cx="163.0" cy="175.0" rx="8" ry="13" fill="#FFFFFF" stroke="#1D1D1F" stroke-width="3.6" />
+    <path d="M 141.0 159.0 C 135.0 95.0, 233.0 95.0, 235.0 145.0 Q 205.0 131.0 175.0 147.0 Q 153.0 157.0 141.0 159.0 Z" fill="#EFEFF4" stroke="#1D1D1F" stroke-width="4" stroke-linejoin="round" />
+    <ellipse cx="218.9" cy="531.7" rx="12" ry="10" fill="#FFFFFF" stroke="#1D1D1F" stroke-width="3.8" />
+    <path d="M 160.0 282.5 L 159.0 432.6 L 187.0 433.4 L 194.0 283.5 Z" fill="#FFFFFF" stroke="#1D1D1F" stroke-width="4.2" stroke-linejoin="round" />
+    <path d="M 161.2 438.5 L 203.9 523.2 L 222.1 514.8 L 184.8 427.5 Z" fill="#FFFFFF" stroke="#1D1D1F" stroke-width="4.2" stroke-linejoin="round" />
+    <circle cx="173.0" cy="433.0" r="12" fill="#FFFFFF" />
+  </g>
+</svg>

@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="200" height="200" viewBox="0 0 200 200" role="img" aria-labelledby="asset-title asset-desc">
+  <title id="asset-title">Indoor - Animated Wall Clock</title>
+  <desc id="asset-desc">Minimalist hand-drawn round wall clock with animated rotating hour and minute hands.</desc>
+  <style>
+    .ink { fill: #FFFFFF; stroke: #111111; stroke-width: 3.2; stroke-linecap: round; stroke-linejoin: round; }
+    .ink-rear { fill: #F2F2F5; stroke: #111111; stroke-width: 3.0; stroke-linecap: round; stroke-linejoin: round; }
+    .ink-line { fill: none; stroke: #111111; stroke-width: 3.0; stroke-linecap: round; stroke-linejoin: round; }
+    .ink-thin { fill: none; stroke: #111111; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
+    .ink-solid { fill: #111111; stroke: #111111; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
+    
+
+    #clock-hour-hand { transform-origin: 100px 100px;  }
+    #clock-minute-hand { transform-origin: 100px 100px;  }
+    
+  </style>
+  <g id="part-clock-face">
+    <circle cx="100" cy="100" r="78" class="ink" />
+    <circle cx="100" cy="100" r="70" class="ink-rear" />
+    <path class="ink-line" d="M100 38 L100 48 M100 152 L100 162 M38 100 L48 100 M152 100 L162 100" />
+    <path class="ink-thin" d="M131 46 L127 53 M154 69 L147 73 M154 131 L147 127 M131 154 L127 147 M69 154 L73 147 M46 131 L53 127 M46 69 L53 73 M69 46 L73 53" />
+  </g>
+  <g id="clock-hour-hand">
+    <line x1="100" y1="100" x2="100" y2="64" stroke="#111111" stroke-width="4.2" stroke-linecap="round" />
+  </g>
+  <g id="clock-minute-hand">
+    <line x1="100" y1="100" x2="100" y2="46" stroke="#111111" stroke-width="3.0" stroke-linecap="round" />
+  </g>
+  <circle cx="100" cy="100" r="5" fill="#111111" />
+</svg>

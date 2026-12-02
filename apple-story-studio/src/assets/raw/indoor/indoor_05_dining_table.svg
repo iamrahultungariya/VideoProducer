@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="480" height="260" viewBox="0 0 480 260" role="img" aria-labelledby="asset-title asset-desc">
+  <title id="asset-title">Indoor - Dining Table and Chairs</title>
+  <desc id="asset-desc">Minimalist hand-drawn dining table with two chairs and a small vase.</desc>
+  <style>
+    .ink { fill: #FFFFFF; stroke: #111111; stroke-width: 3.2; stroke-linecap: round; stroke-linejoin: round; }
+    .ink-rear { fill: #F2F2F5; stroke: #111111; stroke-width: 3.0; stroke-linecap: round; stroke-linejoin: round; }
+    .ink-line { fill: none; stroke: #111111; stroke-width: 3.0; stroke-linecap: round; stroke-linejoin: round; }
+    .ink-thin { fill: none; stroke: #111111; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
+    .ink-solid { fill: #111111; stroke: #111111; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
+    
+
+  </style>
+  <g id="part-chair-left">
+    <path class="ink" d="M48 84 L62 84 L66 168 L52 168 Z" />
+    <rect x="52" y="164" width="76" height="14" rx="3" class="ink" />
+    <path class="ink-line" d="M60 178 L54 236 M120 178 L124 236" />
+  </g>
+  <g id="part-chair-right">
+    <path class="ink" d="M418 84 L432 84 L428 168 L414 168 Z" />
+    <rect x="352" y="164" width="76" height="14" rx="3" class="ink" />
+    <path class="ink-line" d="M360 178 L356 236 M420 178 L426 236" />
+  </g>
+  <g id="part-table">
+    <rect x="112" y="128" width="256" height="18" rx="4" class="ink" />
+    <rect x="134" y="146" width="12" height="90" class="ink" />
+    <rect x="334" y="146" width="12" height="90" class="ink" />
+    <!-- Vase centerpiece -->
+    <path class="ink" d="M230 98 L250 98 L254 128 L226 128 Z" />
+    <path class="ink-thin" d="M240 98 C234 80 228 74 224 78 M240 98 C246 78 252 74 256 78" />
+    <line x1="26" y1="236" x2="454" y2="236" class="ink-line" />
+  </g>
+</svg>

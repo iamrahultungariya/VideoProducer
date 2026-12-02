@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="340" height="280" viewBox="0 0 340 280" role="img" aria-labelledby="asset-title asset-desc">
+  <title id="asset-title">Street Prop - Park Fountain</title>
+  <desc id="asset-desc">Minimalist hand-drawn tiered park fountain with animated water arcs.</desc>
+  <style>
+    .ink { fill: #FFFFFF; stroke: #111111; stroke-width: 3.2; stroke-linecap: round; stroke-linejoin: round; }
+    .ink-rear { fill: #F2F2F5; stroke: #111111; stroke-width: 3.0; stroke-linecap: round; stroke-linejoin: round; }
+    .ink-line { fill: none; stroke: #111111; stroke-width: 3.0; stroke-linecap: round; stroke-linejoin: round; }
+    .ink-thin { fill: none; stroke: #111111; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
+    .ink-solid { fill: #111111; stroke: #111111; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
+    @media (prefers-reduced-motion: reduce) { * { animation: none !important; } }
+
+    .water-arc { animation: water-flow 0.9s linear infinite; }
+    @keyframes water-flow { from { stroke-dashoffset: 34; } to { stroke-dashoffset: 0; } }
+  </style>
+  <g id="layer-water">
+    <path class="ink-thin water-arc" d="M170 68 C154 32 126 42 114 94" stroke-dasharray="10 7" />
+    <path class="ink-thin water-arc" d="M170 68 C186 32 214 42 226 94" stroke-dasharray="10 7" />
+    <path class="ink-thin water-arc" d="M108 118 C92 146 84 164 82 184" stroke-dasharray="8 6" />
+    <path class="ink-thin water-arc" d="M232 118 C248 146 256 164 258 184" stroke-dasharray="8 6" />
+  </g>
+  <g id="part-fountain">
+    <!-- Top tier -->
+    <path class="ink" d="M158 72 L182 72 L176 96 L164 96 Z" />
+    <path class="ink" d="M106 96 L234 96 C228 122 204 134 170 134 C136 134 112 122 106 96 Z" />
+    <!-- Pedestal -->
+    <path class="ink" d="M152 134 L188 134 L196 196 L144 196 Z" />
+    <!-- Wide basin -->
+    <ellipse cx="170" cy="196" rx="134" ry="22" class="ink-rear" />
+    <path class="ink" d="M36 196 L46 244 C94 260 246 260 294 244 L304 196 C260 216 80 216 36 196 Z" />
+    <path class="ink-thin" d="M98 198 C122 204 150 204 166 200 M184 202 C208 206 234 204 252 198" />
+  </g>
+</svg>

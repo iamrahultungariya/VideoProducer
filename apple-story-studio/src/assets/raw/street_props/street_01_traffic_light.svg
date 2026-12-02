@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="180" height="420" viewBox="0 0 180 420" role="img" aria-labelledby="asset-title asset-desc">
+  <title id="asset-title">Street Prop - Animated Traffic Light</title>
+  <desc id="asset-desc">Minimalist hand-drawn traffic light with animated Red, Yellow, and Green signal cycle.</desc>
+  <style>
+    .ink { fill: #FFFFFF; stroke: #111111; stroke-width: 3.2; stroke-linecap: round; stroke-linejoin: round; }
+    .ink-rear { fill: #F2F2F5; stroke: #111111; stroke-width: 3.0; stroke-linecap: round; stroke-linejoin: round; }
+    .ink-line { fill: none; stroke: #111111; stroke-width: 3.0; stroke-linecap: round; stroke-linejoin: round; }
+    .ink-thin { fill: none; stroke: #111111; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
+    .ink-solid { fill: #111111; stroke: #111111; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
+    
+
+    #light-red { fill: #EF4444;  }
+    #light-yellow { fill: #F59E0B;  }
+    #light-green { fill: #22C55E;  }
+    
+    
+    
+  </style>
+  <g id="part-pole">
+    <rect x="84" y="196" width="12" height="196" class="ink" />
+    <path class="ink" d="M64 392 L116 392 L120 404 L60 404 Z" />
+  </g>
+  <g id="part-housing">
+    <rect x="52" y="28" width="76" height="172" rx="16" class="ink" />
+    <!-- Visor hoods -->
+    <path class="ink-line" d="M52 54 C38 56 34 64 38 72 M128 54 C142 56 146 64 142 72" />
+    <path class="ink-line" d="M52 104 C38 106 34 114 38 122 M128 104 C142 106 146 114 142 122" />
+    <path class="ink-line" d="M52 154 C38 156 34 164 38 172 M128 154 C142 156 146 164 142 172" />
+    <circle id="light-red" cx="90" cy="64" r="17" stroke="#111111" stroke-width="3" />
+    <circle id="light-yellow" cx="90" cy="114" r="17" stroke="#111111" stroke-width="3" />
+    <circle id="light-green" cx="90" cy="164" r="17" stroke="#111111" stroke-width="3" />
+  </g>
+</svg>

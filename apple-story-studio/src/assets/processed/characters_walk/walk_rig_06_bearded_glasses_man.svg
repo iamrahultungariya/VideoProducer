@@ -1,0 +1,173 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="360" height="520" viewBox="0 0 360 520" role="img" aria-labelledby="asset-title asset-desc">
+  <title id="asset-title">Character 6 - Bearded Glasses Man Walk Rig</title>
+  <desc id="asset-desc">Side-profile articulated walking rig for Character 6 with short hair, round glasses, beard, and V-neck t-shirt.</desc>
+  <style>
+    .ink { fill: #FFFFFF; stroke: #111111; stroke-width: 3.2; stroke-linecap: round; stroke-linejoin: round; }
+    .ink-rear { fill: #F2F2F5; stroke: #111111; stroke-width: 3.2; stroke-linecap: round; stroke-linejoin: round; }
+    .ink-line { fill: none; stroke: #111111; stroke-width: 3.2; stroke-linecap: round; stroke-linejoin: round; }
+    .ink-solid { fill: #111111; stroke: #111111; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
+    .ink-dark { fill: #141416; stroke: #111111; stroke-width: 3.0; stroke-linecap: round; stroke-linejoin: round; }
+    .ink-dark-rear { fill: #2A2A2F; stroke: #111111; stroke-width: 3.0; stroke-linecap: round; stroke-linejoin: round; }
+
+    #rig-body { animation: walk-bob 0.96s ease-in-out infinite; }
+    #layer-shadow { transform-origin: 180px 482px; animation: shadow-pulse 0.96s ease-in-out infinite; }
+    #pivot-head { transform-origin: 180px 142px; animation: head-bob 0.96s ease-in-out -0.1s infinite; }
+    #pivot-hair-back { transform-origin: 168px 88px; animation: hair-sway 0.96s ease-in-out -0.16s infinite; }
+
+    #pivot-leg-front { transform-origin: 180px 286px; animation: leg-swing-a 0.96s ease-in-out infinite; }
+    #pivot-shin-front { transform-origin: 180px 376px; animation: shin-bend-a 0.96s ease-in-out infinite; }
+    #pivot-leg-back { transform-origin: 180px 286px; animation: leg-swing-b 0.96s ease-in-out infinite; }
+    #pivot-shin-back { transform-origin: 180px 376px; animation: shin-bend-b 0.96s ease-in-out infinite; }
+
+    #pivot-arm-front { transform-origin: 174px 176px; animation: arm-swing-a 0.96s ease-in-out infinite; }
+    #pivot-forearm-front { transform-origin: 174px 238px; animation: forearm-bend-a 0.96s ease-in-out -0.06s infinite; }
+    #pivot-arm-back { transform-origin: 192px 176px; animation: arm-swing-b 0.96s ease-in-out infinite; }
+    #pivot-forearm-back { transform-origin: 192px 238px; animation: forearm-bend-b 0.96s ease-in-out -0.06s infinite; }
+
+    @keyframes walk-bob {
+      0%, 100% { transform: translateY(3px) rotate(2deg); }
+      25%      { transform: translateY(-7px) rotate(1deg); }
+      50%      { transform: translateY(3px) rotate(2deg); }
+      75%      { transform: translateY(-7px) rotate(1deg); }
+    }
+    @keyframes shadow-pulse {
+      0%, 100% { transform: scaleX(1.08); opacity: 0.14; }
+      25%      { transform: scaleX(0.84); opacity: 0.09; }
+      50%      { transform: scaleX(1.08); opacity: 0.14; }
+      75%      { transform: scaleX(0.84); opacity: 0.09; }
+    }
+    @keyframes head-bob {
+      0%, 100% { transform: rotate(2deg); }
+      25%      { transform: rotate(-2deg); }
+      50%      { transform: rotate(2deg); }
+      75%      { transform: rotate(-2deg); }
+    }
+    @keyframes hair-sway {
+      0%, 100% { transform: rotate(4deg); }
+      25%      { transform: rotate(-3deg); }
+      50%      { transform: rotate(4deg); }
+      75%      { transform: rotate(-3deg); }
+    }
+    @keyframes leg-swing-a {
+      0%, 100% { transform: rotate(-24deg); }
+      25%      { transform: rotate(2deg); }
+      50%      { transform: rotate(24deg); }
+      75%      { transform: rotate(-8deg); }
+    }
+    @keyframes shin-bend-a {
+      0%, 100% { transform: rotate(4deg); }
+      25%      { transform: rotate(4deg); }
+      50%      { transform: rotate(20deg); }
+      75%      { transform: rotate(42deg); }
+    }
+    @keyframes leg-swing-b {
+      0%, 100% { transform: rotate(24deg); }
+      25%      { transform: rotate(-8deg); }
+      50%      { transform: rotate(-24deg); }
+      75%      { transform: rotate(2deg); }
+    }
+    @keyframes shin-bend-b {
+      0%, 100% { transform: rotate(20deg); }
+      25%      { transform: rotate(42deg); }
+      50%      { transform: rotate(4deg); }
+      75%      { transform: rotate(4deg); }
+    }
+    @keyframes arm-swing-a {
+      0%, 100% { transform: rotate(22deg); }
+      25%      { transform: rotate(0deg); }
+      50%      { transform: rotate(-22deg); }
+      75%      { transform: rotate(0deg); }
+    }
+    @keyframes forearm-bend-a {
+      0%, 100% { transform: rotate(-8deg); }
+      25%      { transform: rotate(-16deg); }
+      50%      { transform: rotate(-30deg); }
+      75%      { transform: rotate(-14deg); }
+    }
+    @keyframes arm-swing-b {
+      0%, 100% { transform: rotate(-22deg); }
+      25%      { transform: rotate(0deg); }
+      50%      { transform: rotate(22deg); }
+      75%      { transform: rotate(0deg); }
+    }
+    @keyframes forearm-bend-b {
+      0%, 100% { transform: rotate(-30deg); }
+      25%      { transform: rotate(-14deg); }
+      50%      { transform: rotate(-8deg); }
+      75%      { transform: rotate(-16deg); }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      * { animation: none !important; }
+    }
+
+  </style>
+  <g id="layer-shadow">
+    <ellipse cx="180" cy="482" rx="54" ry="7" fill="#111111" opacity="0.12" />
+  </g>
+  <g id="rig-body">
+    <g id="pivot-arm-back">
+      <path id="part-upper-arm-back" class="ink-rear" d="M184 182 L200 182 L201 238 C201 245 183 245 183 238 Z" />
+      <path class="ink-rear" d="M180 174 C180 163 204 163 204 174 L206 214 L178 214 Z" />
+      <g id="pivot-forearm-back">
+        <path class="ink-rear" d="M185 288 C184 300 189 306 195 304 C200 302 201 294 199 288 Z" />
+        <path id="part-forearm-back" class="ink-rear" d="M184 236 C184 229 200 229 200 236 L199 290 L185 290 Z" />
+      </g>
+    </g>
+
+    <g id="pivot-leg-back">
+      <g id="pivot-shin-back">
+        <path class="ink-rear" d="M170 454 L191 454 C199 456 210 462 214 468 C216 472 213 476 206 476 L168 476 C164 476 164 470 166 464 Z" />
+        <path class="ink-line" d="M167 471 L213 471" />
+        <path class="ink-line" d="M196 460 C200 463 203 466 204 471" />
+        <path id="part-shin-back" class="ink-rear" d="M168 374 C168 365 192 365 192 374 L191 456 L169 456 Z" />
+        
+      </g>
+      <path id="part-thigh-back" class="ink-rear" d="M165 284 C165 274 195 274 195 284 L193 378 C193 386 167 386 167 378 Z" />
+    </g>
+
+    <g id="pivot-leg-front">
+      <g id="pivot-shin-front">
+        <path class="ink" d="M170 454 L191 454 C199 456 210 462 214 468 C216 472 213 476 206 476 L168 476 C164 476 164 470 166 464 Z" />
+        <path class="ink-line" d="M167 471 L213 471" />
+        <path class="ink-line" d="M196 460 C200 463 203 466 204 471" />
+        <path id="part-shin-front" class="ink" d="M168 374 C168 365 192 365 192 374 L191 456 L169 456 Z" />
+        
+      </g>
+      <path id="part-thigh-front" class="ink" d="M165 284 C165 274 195 274 195 284 L193 378 C193 386 167 386 167 378 Z" />
+    </g>
+
+    
+
+    <g id="part-torso">
+      <path class="ink" d="M167 152 L182 172 L195 152 C205 155 213 166 212 182 L207 290 C193 296 166 296 153 290 L151 182 C151 166 159 155 167 152 Z" />
+    </g>
+
+    <g id="pivot-head">
+      
+      <path class="ink" d="M172 126 L190 126 L190 144 C184 147 178 147 172 144 Z" />
+      
+      <path class="ink" d="M160 98 C160 76 176 66 192 70 C206 74 210 90 208 106 C206 122 195 133 182 133 C169 133 160 120 160 98 Z" />
+      <path class="ink" d="M161 102 C154 100 153 111 160 113" />
+      <circle cx="187" cy="103" r="1.9" fill="#111111" />
+      <circle cx="203" cy="103" r="1.9" fill="#111111" />
+      <circle cx="187" cy="103" r="8.2" class="ink-line" />
+      <circle cx="203" cy="103" r="8.2" class="ink-line" />
+      <path class="ink-line" d="M163 102 L178.8 102 M195 108 L196 111" />
+      <path class="ink-line" d="M188 116 C192 114 198 114 202 116 M189 121 L197 121" />
+      <path class="ink-line" d="M174 127 L176 131 M182 129 L183 133 M190 129 L190 133 M198 126 L197 130" />
+      <path id="part-hair" class="ink" d="M158 102 C153 90 156 68 174 62 C192 57 209 66 211 82 C206 76 196 73 185 75 C176 76 168 82 164 95 Z" />
+    </g>
+
+    <g id="pivot-arm-front">
+      <path id="part-upper-arm-front" class="ink" d="M166 182 L182 182 L183 238 C183 245 165 245 165 238 Z" />
+      <path class="ink" d="M162 174 C162 163 186 163 186 174 L188 214 L160 214 Z" />
+      <g id="pivot-forearm-front">
+        <path class="ink" d="M167 288 C166 300 171 306 177 304 C182 302 183 294 181 288 Z" />
+        <path id="part-forearm-front" class="ink" d="M166 236 C166 229 182 229 182 236 L181 290 L167 290 Z" />
+        <!-- Attach hand-held props inside this group -->
+        <g id="slot-hand-prop" transform="translate(174, 296)"></g>
+      </g>
+    </g>
+  </g>
+</svg>

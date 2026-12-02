@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="140" viewBox="0 0 640 140" role="img" aria-labelledby="asset-title asset-desc">
+  <title id="asset-title">Street Prop - Zebra Crosswalk</title>
+  <desc id="asset-desc">Minimalist hand-drawn perspective zebra crossing road stripes.</desc>
+  <style>
+    .ink { fill: #FFFFFF; stroke: #111111; stroke-width: 3.2; stroke-linecap: round; stroke-linejoin: round; }
+    .ink-rear { fill: #F2F2F5; stroke: #111111; stroke-width: 3.0; stroke-linecap: round; stroke-linejoin: round; }
+    .ink-line { fill: none; stroke: #111111; stroke-width: 3.0; stroke-linecap: round; stroke-linejoin: round; }
+    .ink-thin { fill: none; stroke: #111111; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
+    .ink-solid { fill: #111111; stroke: #111111; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
+    
+
+  </style>
+  <g id="part-crosswalk">
+    <line x1="20" y1="22" x2="620" y2="22" class="ink-line" />
+    <line x1="20" y1="118" x2="620" y2="118" class="ink-line" />
+    <polygon points="84,36 144,36 118,104 52,104" class="ink" />
+    <polygon points="184,36 244,36 226,104 162,104" class="ink" />
+    <polygon points="286,36 354,36 354,104 286,104" class="ink" />
+    <polygon points="396,36 456,36 478,104 414,104" class="ink" />
+    <polygon points="496,36 556,36 588,104 522,104" class="ink" />
+  </g>
+</svg>

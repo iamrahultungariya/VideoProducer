@@ -59,9 +59,10 @@ Complete architecture map, file-by-file purpose, and mandatory scene rules for *
 1. **No Ghost Drivers:** Vehicle sirf tab translate (`x -> toX`) kare jab driver/rider visible ho; warna parked (`x === toX`) rakho.
 2. **Wheel-Only Rotation:** Sirf wheel spokes/tires axle ke around rotate hon; fenders/chassis locked rahein.
 
-### F. Transitions & Export
-1. **Zero-Ghosting Transitions:** Do busy line-art scenes ko kabhi `fade()` cross-dissolve mat karo — crisp `cut`, `slide`, ya `wipe` use karo.
-2. **Mandatory Verification Commands (Before Any Push/Render):**
+### F. Transitions, Director Playbook & Export
+1. **Director Playbook First:** Har nayi story ke liye pehle `apple-story-studio/DIRECTOR_PLAYBOOK.md` follow karo (`shotType`, `otsAutoSwitch`, `gesture`, `directorNote`, canonical `scale: 1`, offscreen entrances, zero ground pop-ins, aur `MONOCHROME_MODE`).
+2. **Zero-Ghosting Transitions:** Do busy line-art scenes ko kabhi `fade()` cross-dissolve mat karo — crisp `cut`, `slide`, ya `wipe` use karo.
+3. **Mandatory Verification Commands (Before Any Push/Render):**
    ```powershell
    python apple-story-studio/scripts/prep_assets.py
    cd apple-story-studio

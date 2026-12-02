@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="480" height="160" viewBox="0 0 480 160" role="img" aria-labelledby="asset-title asset-desc">
+  <title id="asset-title">Nature - Bushes and Hedges</title>
+  <desc id="asset-desc">Minimalist hand-drawn layered park bushes and trimmed hedge.</desc>
+  <style>
+    .ink { fill: #FFFFFF; stroke: #111111; stroke-width: 3.2; stroke-linecap: round; stroke-linejoin: round; }
+    .ink-rear { fill: #F2F2F5; stroke: #111111; stroke-width: 3.0; stroke-linecap: round; stroke-linejoin: round; }
+    .ink-line { fill: none; stroke: #111111; stroke-width: 3.0; stroke-linecap: round; stroke-linejoin: round; }
+    .ink-thin { fill: none; stroke: #111111; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
+    .ink-solid { fill: #111111; stroke: #111111; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
+    @media (prefers-reduced-motion: reduce) { * { animation: none !important; } }
+
+  </style>
+  <g id="part-hedge-back">
+    <path class="ink-rear" d="M24 136 C24 94 56 76 86 88 C102 58 152 54 176 82 C202 64 242 78 248 108 L248 136 Z" />
+  </g>
+  <g id="part-bush-front">
+    <path class="ink" d="M186 136 C188 102 218 88 246 98 C264 68 318 62 346 90 C372 72 414 84 422 112 C442 108 458 120 458 136 Z" />
+    <path class="ink-thin" d="M254 114 C264 108 274 110 280 116 M346 112 C356 106 368 108 374 116" />
+  </g>
+</svg>

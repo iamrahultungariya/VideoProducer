@@ -3,7 +3,18 @@ import type { CharacterFraming } from '../engine/expressionPaths';
 import type { SvgStyleVariant, VaultCategory } from '../registry/vaultCatalog';
 import type { EmotionState } from '../schema/story.schema';
 
-export type WebsitePage = 'home' | 'library';
+export type WebsitePage = 'home' | 'library' | 'audio';
+
+const AUDIO_STORAGE_KEY = 'apple_story_selected_audio_v1';
+
+function loadSavedAudioSelections(): Record<string, string> {
+  try {
+    const raw = localStorage.getItem(AUDIO_STORAGE_KEY);
+    return raw ? (JSON.parse(raw) as Record<string, string>) : {};
+  } catch {
+    return {};
+  }
+}
 
 interface SvgVaultState {
   activePage: WebsitePage;
@@ -16,6 +27,7 @@ interface SvgVaultState {
   facing: 'left' | 'right';
   bubbleText: string;
   heroMood: EmotionState;
+  selectedAudioVariants: Record<string, string>;
   setActivePage: (page: WebsitePage) => void;
   openLibraryCategory: (category: VaultCategory, selectedId?: string) => void;
   setCategory: (category: VaultCategory) => void;
@@ -27,6 +39,7 @@ interface SvgVaultState {
   toggleFacing: () => void;
   setBubbleText: (text: string) => void;
   setHeroMood: (mood: EmotionState) => void;
+  selectAudioVariant: (itemId: string, variantId: string) => void;
 }
 
 export const useSvgVaultStore = create<SvgVaultState>((set) => ({
@@ -40,6 +53,7 @@ export const useSvgVaultStore = create<SvgVaultState>((set) => ({
   facing: 'right',
   bubbleText: 'Hey there!',
   heroMood: 'smile',
+  selectedAudioVariants: loadSavedAudioSelections(),
 
   setActivePage: (activePage) => set({ activePage }),
   openLibraryCategory: (category, selectedId) =>
@@ -59,4 +73,14 @@ export const useSvgVaultStore = create<SvgVaultState>((set) => ({
     set((state) => ({ facing: state.facing === 'right' ? 'left' : 'right' })),
   setBubbleText: (bubbleText) => set({ bubbleText }),
   setHeroMood: (heroMood) => set({ heroMood }),
+  selectAudioVariant: (itemId, variantId) =>
+    set((state) => {
+      const next = { ...state.selectedAudioVariants, [itemId]: variantId };
+      try {
+        localStorage.setItem(AUDIO_STORAGE_KEY, JSON.stringify(next));
+      } catch {
+        // ignore storage quota errors
+      }
+      return { selectedAudioVariants: next };
+    }),
 }));

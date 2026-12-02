@@ -23,12 +23,6 @@ export const TreeOrPlantRig: React.FC<{
   const w = vw * prop.scale;
   const h = vh * prop.scale;
 
-  const pop = spring({
-    frame: Math.max(0, frame - prop.popInDelayFrames),
-    fps,
-    config: { damping: 14, stiffness: 120 },
-  });
-
   // Deterministic wind sway from ground anchor (crisp vector — zero blur!)
   const gust = noise2D(`wind-${prop.uid}`, frame * 0.022, prop.x * 0.01);
   const swayDeg =
@@ -50,7 +44,7 @@ export const TreeOrPlantRig: React.FC<{
           width: w,
           height: h,
           transformOrigin: '50% 96%',
-          transform: `scale(${pop}) rotate(${swayDeg}deg) skewX(${skewDeg}deg)`,
+          transform: `rotate(${swayDeg}deg) skewX(${skewDeg}deg)`,
           pointerEvents: 'none',
         }}
       >
